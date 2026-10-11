@@ -1056,6 +1056,7 @@ name = "rdbrot"
 version = "1.0.0"
 dependencies = [
  "serenity",
+ "tokio",
 ]
 
 [[package]]
