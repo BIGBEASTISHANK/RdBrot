@@ -6,14 +6,18 @@ use std::future::Future;
 use std::pin::Pin;
 use std::sync::OnceLock;
 
+use colorized::{Color, Colors};
+use serenity::model::application::CommandInteraction;
 use serenity::model::channel::Message;
-use serenity::model::id::{ApplicationId, UserId};
+use serenity::model::id::{ApplicationId, ChannelId, UserId};
 use serenity::prelude::{Context, GatewayIntents};
 
 pub const DEFAULT_PREFIX: &str = "!";
+const LOG_DIVIDER: &str = "──────────────────────────────────────────────────";
 
 pub type CommandFuture<'a> = Pin<Box<dyn Future<Output = ()> + Send + 'a>>;
 pub type CommandHandler = for<'a> fn(&'a Context, &'a Message) -> CommandFuture<'a>;
+pub type SlashHandler = for<'a> fn(&'a Context, &'a CommandInteraction) -> CommandFuture<'a>;
 
 #[derive(Clone, Copy)]
 pub struct Command {
@@ -21,6 +25,7 @@ pub struct Command {
     pub description: &'static str,
     pub callname: &'static str,
     pub handler: CommandHandler,
+    pub slash_handler: SlashHandler,
 }
 
 static GLOBAL_SETTINGS: OnceLock<Settings> = OnceLock::new();
@@ -162,4 +167,37 @@ pub fn FindCommand(CALLNAME: &str) -> Option<&'static Command> {
     GetCommands()
         .iter()
         .find(|CMD| CMD.callname.eq_ignore_ascii_case(CALLNAME))
+}
+
+pub fn LogDivider() {
+    println!("{}", LOG_DIVIDER.color(Colors::BrightBlackFg));
+}
+
+pub fn LogCommand(
+    KIND: &str,
+    COMMAND: &str,
+    USER: &str,
+    USER_ID: UserId,
+    CHANNEL_ID: ChannelId,
+) {
+    let TAG = format!("[{KIND}]").color(Colors::BrightCyanFg);
+    let CMD_STR = COMMAND.color(Colors::BrightGreenFg);
+    let USER_STR = format!("{USER} ({USER_ID})").color(Colors::BrightYellowFg);
+    let CHAN_STR = format!("{CHANNEL_ID}").color(Colors::BrightBlackFg);
+    println!("{TAG} {CMD_STR} executed by {USER_STR} in channel {CHAN_STR}");
+    LogDivider();
+}
+
+pub fn LogInfo(TAG: &str, MSG: &str) {
+    println!("{} {}", format!("[{TAG}]").color(Colors::BrightGreenFg), MSG);
+    LogDivider();
+}
+
+pub fn LogError(TAG: &str, MSG: &str) {
+    eprintln!(
+        "{} {}",
+        format!("[{TAG}]").color(Colors::BrightRedFg),
+        MSG.color(Colors::RedFg)
+    );
+    LogDivider();
 }

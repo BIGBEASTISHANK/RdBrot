@@ -2,12 +2,18 @@
 
 mod commands;
 
+use serenity::all::Command as SerenityCommand;
 use serenity::async_trait;
+use serenity::builder::CreateCommand;
+use serenity::model::application::Interaction;
 use serenity::model::channel::Message;
 use serenity::model::gateway::Ready;
 use serenity::prelude::*;
 
-use rdbrot::{FindCommand, GetSettings, InitCommands, InitSettings};
+use rdbrot::{
+    FindCommand, GetCommands, GetSettings, InitCommands, InitSettings, LogCommand, LogError,
+    LogInfo,
+};
 
 struct BotHandler;
 
@@ -30,12 +36,46 @@ impl EventHandler for BotHandler {
         };
 
         if let Some(CMD) = FindCommand(CALLNAME) {
+            LogCommand(
+                "PREFIX",
+                &format!("{}{}", SETTINGS.prefix, CMD.callname),
+                &MSG.author.name,
+                MSG.author.id,
+                MSG.channel_id,
+            );
             (CMD.handler)(&CTX, &MSG).await;
         }
     }
 
-    async fn ready(&self, _: Context, READY: Ready) {
-        println!("{} is connected!", READY.user.name);
+    async fn interaction_create(&self, CTX: Context, INTERACTION: Interaction) {
+        if let Interaction::Command(CMD_INTERACTION) = INTERACTION {
+            if let Some(CMD) = FindCommand(&CMD_INTERACTION.data.name) {
+                LogCommand(
+                    "SLASH",
+                    &format!("/{}", CMD.callname),
+                    &CMD_INTERACTION.user.name,
+                    CMD_INTERACTION.user.id,
+                    CMD_INTERACTION.channel_id,
+                );
+                (CMD.slash_handler)(&CTX, &CMD_INTERACTION).await;
+            }
+        }
+    }
+
+    async fn ready(&self, CTX: Context, READY: Ready) {
+        LogInfo("READY", &format!("{} is connected!", READY.user.name));
+
+        let SLASH_COMMANDS: Vec<CreateCommand> = GetCommands()
+            .iter()
+            .map(|CMD| CreateCommand::new(CMD.callname).description(CMD.description))
+            .collect();
+        let COUNT = SLASH_COMMANDS.len();
+
+        if let Err(ERR) = SerenityCommand::set_global_commands(&CTX.http, SLASH_COMMANDS).await {
+            LogError("SLASH", &format!("Failed to register slash commands: {ERR:?}"));
+        } else {
+            LogInfo("SLASH", &format!("Registered {COUNT} global command(s)"));
+        }
     }
 }
 
@@ -54,25 +94,25 @@ async fn BuildClient() -> Result<Client, serenity::Error> {
 #[tokio::main]
 async fn main() {
     if let Err(ERR) = InitSettings() {
-        eprintln!("Failed to initialize settings: {ERR}");
+        LogError("INIT", &format!("Failed to initialize settings: {ERR}"));
         std::process::exit(1);
     }
 
     if let Err(ERR) = InitCommands(commands::AllCommands()) {
-        eprintln!("Failed to initialize commands: {ERR}");
+        LogError("INIT", &format!("Failed to initialize commands: {ERR}"));
         std::process::exit(1);
     }
 
     let mut client = match BuildClient().await {
         Ok(CLIENT) => CLIENT,
         Err(ERR) => {
-            eprintln!("Error creating client: {ERR:?}");
+            LogError("CLIENT", &format!("Error creating client: {ERR:?}"));
             std::process::exit(1);
         }
     };
 
     if let Err(ERR) = client.start().await {
-        eprintln!("Client error: {ERR:?}");
+        LogError("CLIENT", &format!("Client error: {ERR:?}"));
         std::process::exit(1);
     }
 }
