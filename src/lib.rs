@@ -7,12 +7,14 @@ use std::pin::Pin;
 use std::sync::OnceLock;
 
 use colorized::{Color, Colors};
+use serenity::builder::CreateEmbed;
 use serenity::model::application::CommandInteraction;
 use serenity::model::channel::Message;
 use serenity::model::id::{ApplicationId, ChannelId, UserId};
 use serenity::prelude::{Context, GatewayIntents};
 
 pub const DEFAULT_PREFIX: &str = "!";
+pub const THEME_COLOR: u32 = 0x00f2ff;
 const LOG_DIVIDER: &str = "──────────────────────────────────────────────────";
 
 pub type CommandFuture<'a> = Pin<Box<dyn Future<Output = ()> + Send + 'a>>;
@@ -167,6 +169,10 @@ pub fn FindCommand(CALLNAME: &str) -> Option<&'static Command> {
     GetCommands()
         .iter()
         .find(|CMD| CMD.callname.eq_ignore_ascii_case(CALLNAME))
+}
+
+pub fn MakeEmbed(DESCRIPTION: impl Into<String>) -> CreateEmbed {
+    CreateEmbed::new().color(THEME_COLOR).description(DESCRIPTION)
 }
 
 pub fn LogDivider() {
