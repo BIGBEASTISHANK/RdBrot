@@ -17,6 +17,7 @@ pub fn init() -> Command {
         callname: "ping",
         handler: Run,
         slash_handler: RunSlash,
+        register: None,
     }
 }
 

@@ -7,7 +7,7 @@ use std::pin::Pin;
 use std::sync::OnceLock;
 
 use colorized::{Color, Colors};
-use serenity::builder::CreateEmbed;
+use serenity::builder::{CreateCommand, CreateEmbed};
 use serenity::model::application::CommandInteraction;
 use serenity::model::channel::Message;
 use serenity::model::id::{ApplicationId, ChannelId, UserId};
@@ -28,6 +28,7 @@ pub struct Command {
     pub callname: &'static str,
     pub handler: CommandHandler,
     pub slash_handler: SlashHandler,
+    pub register: Option<fn(CreateCommand) -> CreateCommand>,
 }
 
 static GLOBAL_SETTINGS: OnceLock<Settings> = OnceLock::new();

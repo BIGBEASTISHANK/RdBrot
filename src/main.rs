@@ -1,6 +1,7 @@
 #![allow(non_snake_case)]
 
 mod commands;
+mod help;
 
 use serenity::all::Command as SerenityCommand;
 use serenity::async_trait;
@@ -67,7 +68,13 @@ impl EventHandler for BotHandler {
 
         let SLASH_COMMANDS: Vec<CreateCommand> = GetCommands()
             .iter()
-            .map(|CMD| CreateCommand::new(CMD.callname).description(CMD.description))
+            .map(|CMD| {
+                let BASE = CreateCommand::new(CMD.callname).description(CMD.description);
+                match CMD.register {
+                    Some(REGISTER) => REGISTER(BASE),
+                    None => BASE,
+                }
+            })
             .collect();
         let COUNT = SLASH_COMMANDS.len();
 
@@ -98,7 +105,10 @@ async fn main() {
         std::process::exit(1);
     }
 
-    if let Err(ERR) = InitCommands(commands::AllCommands()) {
+    let mut allCommands = commands::AllCommands();
+    allCommands.push(help::init());
+
+    if let Err(ERR) = InitCommands(allCommands) {
         LogError("INIT", &format!("Failed to initialize commands: {ERR}"));
         std::process::exit(1);
     }
