@@ -79,6 +79,14 @@ RegisterCommands!(
 
 3. Build and run with `cargo run -- --token "your-bot-token"`.
 
+## Versioning
+
+RdBrot uses the `[MAJOR].[MINOR].[COMMANDS]` versioning convention:
+
+- **MAJOR:** Breaking or major architectural changes
+- **MINOR:** Core feature or behavior updates
+- **COMMANDS:** Number of commands / command additions
+
 ## License
 
 This project is licensed under the **GNU General Public License v3.0**. See [COPYING](COPYING) for details.
