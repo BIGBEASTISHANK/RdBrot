@@ -1,6 +1,6 @@
 # RdBrot
 
-A personal Discord bot built in Rust using [Serenity](https://github.com/serenity-rs/serenity), [Tokio](https://tokio.rs/), and [colorized](https://crates.io/crates/colorized), featuring slash (`/`) commands, `#00f2ff` themed embeds, and modular command registration.
+A general-purpose Discord bot built in Rust using [Serenity](https://github.com/serenity-rs/serenity), [Tokio](https://tokio.rs/), and [colorized](https://crates.io/crates/colorized), featuring slash (`/`) commands, `#00f2ff` themed embeds, and modular command registration.
 
 ## Features
 

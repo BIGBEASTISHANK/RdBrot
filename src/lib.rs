@@ -178,7 +178,7 @@ fn ParseOptionalU64(RAW: Option<String>, NAME: &'static str) -> Result<Option<u6
 pub fn PrintCliHelp() {
     println!(
         "\
-RdBrot - Personal Discord Bot
+RdBrot - General-purpose Discord Bot
 
 USAGE:
     rdbrot [OPTIONS]
