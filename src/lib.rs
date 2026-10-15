@@ -9,16 +9,13 @@ use std::sync::OnceLock;
 use colorized::{Color, Colors};
 use serenity::builder::{CreateCommand, CreateEmbed};
 use serenity::model::application::CommandInteraction;
-use serenity::model::channel::Message;
 use serenity::model::id::{ApplicationId, ChannelId, UserId};
 use serenity::prelude::{Context, GatewayIntents};
 
-pub const DEFAULT_PREFIX: &str = "!";
 pub const THEME_COLOR: u32 = 0x00f2ff;
 const LOG_DIVIDER: &str = "──────────────────────────────────────────────────";
 
 pub type CommandFuture<'a> = Pin<Box<dyn Future<Output = ()> + Send + 'a>>;
-pub type CommandHandler = for<'a> fn(&'a Context, &'a Message) -> CommandFuture<'a>;
 pub type SlashHandler = for<'a> fn(&'a Context, &'a CommandInteraction) -> CommandFuture<'a>;
 
 #[derive(Clone, Copy)]
@@ -26,7 +23,6 @@ pub struct Command {
     pub name: &'static str,
     pub description: &'static str,
     pub callname: &'static str,
-    pub handler: CommandHandler,
     pub slash_handler: SlashHandler,
     pub register: Option<fn(CreateCommand) -> CreateCommand>,
 }
@@ -36,15 +32,17 @@ static GLOBAL_COMMANDS: OnceLock<Vec<Command>> = OnceLock::new();
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum SettingsError {
+    HelpRequested,
     MissingToken,
     InvalidEnv { name: &'static str, value: String },
-    InvalidArg(&'static str),
+    InvalidArg(String),
     AlreadyInitialized,
 }
 
 impl fmt::Display for SettingsError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
+            Self::HelpRequested => write!(f, "help requested"),
             Self::MissingToken => {
                 write!(f, "missing bot token: pass --token \"<TOKEN>\" or set DISCORD_TOKEN")
             }
@@ -60,10 +58,16 @@ impl fmt::Display for SettingsError {
 
 impl std::error::Error for SettingsError {}
 
+#[derive(Default)]
+struct CliArgs {
+    token: Option<String>,
+    application_id: Option<String>,
+    owner_id: Option<String>,
+}
+
 #[derive(Debug, Clone)]
 pub struct Settings {
     pub token: String,
-    pub prefix: String,
     pub application_id: Option<ApplicationId>,
     pub owner_id: Option<UserId>,
     pub intents: GatewayIntents,
@@ -71,29 +75,29 @@ pub struct Settings {
 
 impl Settings {
     pub fn FromEnv() -> Result<Self, SettingsError> {
-        let TOKEN = ParseTokenFromArgs(env::args().skip(1))?
+        let CLI = ParseCliArgs(env::args().skip(1))?;
+
+        let TOKEN = CLI
+            .token
             .or_else(|| env::var("DISCORD_TOKEN").ok().filter(|V| !V.trim().is_empty()))
             .ok_or(SettingsError::MissingToken)?;
 
-        let PREFIX = env::var("COMMAND_PREFIX")
-            .ok()
-            .filter(|V| !V.trim().is_empty())
-            .unwrap_or_else(|| DEFAULT_PREFIX.to_owned());
+        let APPLICATION_ID = ParseOptionalU64(
+            CLI.application_id.or_else(|| env::var("APPLICATION_ID").ok()),
+            "APPLICATION_ID / --application-id",
+        )?
+        .map(ApplicationId::new);
 
-        let APPLICATION_ID =
-            ParseOptionalU64(env::var("APPLICATION_ID").ok(), "APPLICATION_ID")?
-                .map(ApplicationId::new);
+        let OWNER_ID = ParseOptionalU64(
+            CLI.owner_id.or_else(|| env::var("OWNER_ID").ok()),
+            "OWNER_ID / --owner-id",
+        )?
+        .map(UserId::new);
 
-        let OWNER_ID =
-            ParseOptionalU64(env::var("OWNER_ID").ok(), "OWNER_ID")?.map(UserId::new);
-
-        let INTENTS = GatewayIntents::GUILD_MESSAGES
-            | GatewayIntents::DIRECT_MESSAGES
-            | GatewayIntents::MESSAGE_CONTENT;
+        let INTENTS = GatewayIntents::GUILDS;
 
         Ok(Self {
             token: TOKEN,
-            prefix: PREFIX,
             application_id: APPLICATION_ID,
             owner_id: OWNER_ID,
             intents: INTENTS,
@@ -101,27 +105,60 @@ impl Settings {
     }
 }
 
-fn ParseTokenFromArgs<I>(ARGS: I) -> Result<Option<String>, SettingsError>
+fn ReadFlagValue<I>(ITER: &mut I, FLAG: &str) -> Result<String, SettingsError>
+where
+    I: Iterator<Item = String>,
+{
+    ITER.next()
+        .filter(|V| !V.trim().is_empty())
+        .ok_or_else(|| SettingsError::InvalidArg(format!("{FLAG} requires a non-empty value")))
+}
+
+fn ParseCliArgs<I>(ARGS: I) -> Result<CliArgs, SettingsError>
 where
     I: IntoIterator<Item = String>,
 {
+    let mut cli = CliArgs::default();
     let mut iter = ARGS.into_iter();
+
     while let Some(ARG) = iter.next() {
-        if ARG == "--token" {
-            let VALUE = iter
-                .next()
-                .filter(|V| !V.trim().is_empty())
-                .ok_or(SettingsError::InvalidArg("--token requires a non-empty value"))?;
-            return Ok(Some(VALUE));
-        }
-        if let Some(VALUE) = ARG.strip_prefix("--token=") {
+        if ARG == "--help" || ARG == "-h" {
+            return Err(SettingsError::HelpRequested);
+        } else if ARG == "--token" {
+            cli.token = Some(ReadFlagValue(&mut iter, "--token")?);
+        } else if let Some(VALUE) = ARG.strip_prefix("--token=") {
             if VALUE.trim().is_empty() {
-                return Err(SettingsError::InvalidArg("--token requires a non-empty value"));
+                return Err(SettingsError::InvalidArg(String::from(
+                    "--token requires a non-empty value",
+                )));
             }
-            return Ok(Some(VALUE.to_owned()));
+            cli.token = Some(VALUE.to_owned());
+        } else if ARG == "--application-id" {
+            cli.application_id = Some(ReadFlagValue(&mut iter, "--application-id")?);
+        } else if let Some(VALUE) = ARG.strip_prefix("--application-id=") {
+            if VALUE.trim().is_empty() {
+                return Err(SettingsError::InvalidArg(String::from(
+                    "--application-id requires a non-empty value",
+                )));
+            }
+            cli.application_id = Some(VALUE.to_owned());
+        } else if ARG == "--owner-id" {
+            cli.owner_id = Some(ReadFlagValue(&mut iter, "--owner-id")?);
+        } else if let Some(VALUE) = ARG.strip_prefix("--owner-id=") {
+            if VALUE.trim().is_empty() {
+                return Err(SettingsError::InvalidArg(String::from(
+                    "--owner-id requires a non-empty value",
+                )));
+            }
+            cli.owner_id = Some(VALUE.to_owned());
+        } else if ARG.starts_with('-') {
+            return Err(SettingsError::InvalidArg(format!(
+                "unknown flag {ARG:?}; pass --help for usage"
+            )));
         }
     }
-    Ok(None)
+
+    Ok(cli)
 }
 
 fn ParseOptionalU64(RAW: Option<String>, NAME: &'static str) -> Result<Option<u64>, SettingsError> {
@@ -136,6 +173,27 @@ fn ParseOptionalU64(RAW: Option<String>, NAME: &'static str) -> Result<Option<u6
             }),
         _ => Ok(None),
     }
+}
+
+pub fn PrintCliHelp() {
+    println!(
+        "\
+RdBrot - Personal Discord Bot
+
+USAGE:
+    rdbrot [OPTIONS]
+
+OPTIONS:
+    -h, --help                     Show this help message and exit
+        --token <TOKEN>            Discord bot token (overrides DISCORD_TOKEN)
+        --application-id <ID>      Discord Application ID (overrides APPLICATION_ID)
+        --owner-id <ID>            Bot owner User ID (overrides OWNER_ID)
+
+ENVIRONMENT VARIABLES:
+    DISCORD_TOKEN                  Discord bot token
+    APPLICATION_ID                 Discord Application ID
+    OWNER_ID                       Bot owner User ID"
+    );
 }
 
 pub fn InitSettings() -> Result<&'static Settings, SettingsError> {

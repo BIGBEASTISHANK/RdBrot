@@ -7,47 +7,18 @@ use serenity::all::Command as SerenityCommand;
 use serenity::async_trait;
 use serenity::builder::CreateCommand;
 use serenity::model::application::Interaction;
-use serenity::model::channel::Message;
 use serenity::model::gateway::Ready;
 use serenity::prelude::*;
 
 use rdbrot::{
     FindCommand, GetCommands, GetSettings, InitCommands, InitSettings, LogCommand, LogError,
-    LogInfo,
+    LogInfo, PrintCliHelp, SettingsError,
 };
 
 struct BotHandler;
 
 #[async_trait]
 impl EventHandler for BotHandler {
-    async fn message(&self, CTX: Context, MSG: Message) {
-        if MSG.author.bot {
-            return;
-        }
-
-        let SETTINGS = GetSettings();
-        let CONTENT = MSG.content.trim();
-
-        let Some(REST) = CONTENT.strip_prefix(&SETTINGS.prefix) else {
-            return;
-        };
-
-        let Some(CALLNAME) = REST.split_whitespace().next() else {
-            return;
-        };
-
-        if let Some(CMD) = FindCommand(CALLNAME) {
-            LogCommand(
-                "PREFIX",
-                &format!("{}{}", SETTINGS.prefix, CMD.callname),
-                &MSG.author.name,
-                MSG.author.id,
-                MSG.channel_id,
-            );
-            (CMD.handler)(&CTX, &MSG).await;
-        }
-    }
-
     async fn interaction_create(&self, CTX: Context, INTERACTION: Interaction) {
         if let Interaction::Command(CMD_INTERACTION) = INTERACTION {
             if let Some(CMD) = FindCommand(&CMD_INTERACTION.data.name) {
@@ -101,6 +72,10 @@ async fn BuildClient() -> Result<Client, serenity::Error> {
 #[tokio::main]
 async fn main() {
     if let Err(ERR) = InitSettings() {
+        if ERR == SettingsError::HelpRequested {
+            PrintCliHelp();
+            return;
+        }
         LogError("INIT", &format!("Failed to initialize settings: {ERR}"));
         std::process::exit(1);
     }
