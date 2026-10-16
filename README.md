@@ -81,11 +81,11 @@ RegisterCommands!(
 
 ## Versioning
 
-RdBrot uses the `[MAJOR].[MINOR].[COMMANDS]` versioning convention:
+RdBrot uses the `[MAJOR].[COMMAND].[Existing Command Update]` versioning convention:
 
 - **MAJOR:** Breaking or major architectural changes
-- **MINOR:** Core feature or behavior updates
-- **COMMANDS:** Number of commands / command additions
+- **COMMAND:** Number of commands / newly added commands
+- **Existing Command Update:** Updates or fixes to existing commands
 
 ## License
 
