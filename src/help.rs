@@ -1,5 +1,5 @@
 use serenity::builder::{
-    CreateCommand, CreateCommandOption, CreateEmbed, CreateEmbedAuthor,
+    CreateCommand, CreateCommandOption, CreateEmbed, CreateEmbedAuthor, CreateEmbedFooter,
     CreateInteractionResponse, CreateInteractionResponseMessage,
 };
 use serenity::model::application::{CommandInteraction, CommandOptionType};
@@ -31,6 +31,8 @@ fn RegisterSlash(CMD: CreateCommand) -> CreateCommand {
     )
 }
 
+const EMBED_DIVIDER: &str = "────────────────────────────";
+
 fn BuildHelpEmbed(CTX: &Context, TARGET: Option<&str>) -> CreateEmbed {
     let (BOT_NAME, BOT_AVATAR) = {
         let BOT = CTX.cache.current_user();
@@ -44,7 +46,7 @@ fn BuildHelpEmbed(CTX: &Context, TARGET: Option<&str>) -> CreateEmbed {
                 .color(THEME_COLOR)
                 .author(CreateEmbedAuthor::new(format!("{BOT_NAME} Help")).icon_url(&BOT_AVATAR))
                 .title(CMD.name)
-                .description(CMD.description)
+                .description(format!("{}\n{EMBED_DIVIDER}", CMD.description))
                 .field("❯ Usage", format!("`/{}`", CMD.callname), true)
                 .field("❯ Command", format!("`{}`", CMD.callname), true)
                 .thumbnail(&BOT_AVATAR)
@@ -62,25 +64,24 @@ fn BuildHelpEmbed(CTX: &Context, TARGET: Option<&str>) -> CreateEmbed {
     } else {
         COMMANDS
             .iter()
-            .map(|CMD| format!("`/{}` — {}", CMD.callname, CMD.description))
+            .map(|CMD| format!("• **`/{}`** — {}", CMD.callname, CMD.description))
             .collect::<Vec<String>>()
             .join("\n")
     };
-
-    let INLINE_NAMES = COMMANDS
-        .iter()
-        .map(|CMD| format!("`/{}`", CMD.callname))
-        .collect::<Vec<String>>()
-        .join(" | ");
 
     CreateEmbed::new()
         .color(THEME_COLOR)
         .author(CreateEmbedAuthor::new(format!("{BOT_NAME} Help")).icon_url(&BOT_AVATAR))
         .title(format!("{BOT_NAME} Commands"))
-        .description("Use `/help <command>` for details.")
+        .description(format!(
+            "Use `/help <command>` for details on a specific command.\n{EMBED_DIVIDER}"
+        ))
         .thumbnail(&BOT_AVATAR)
-        .field("❯ Commands", INLINE_NAMES, false)
-        .field("❯ Details", LIST, false)
+        .field("❯ Commands", format!("{LIST}\n{EMBED_DIVIDER}"), false)
+        .footer(CreateEmbedFooter::new(format!(
+            "{} commands available",
+            COMMANDS.len()
+        )))
         .timestamp(Timestamp::now())
 }
 
