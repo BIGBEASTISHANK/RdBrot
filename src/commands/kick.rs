@@ -1,5 +1,6 @@
 use serenity::builder::{
-    CreateCommand, CreateCommandOption, CreateEmbed, CreateMessage, EditInteractionResponse,
+    CreateCommand, CreateCommandOption, CreateEmbed, CreateEmbedAuthor, CreateEmbedFooter,
+    CreateMessage, EditInteractionResponse,
 };
 use serenity::model::application::{CommandInteraction, CommandOptionType};
 use serenity::model::permissions::Permissions;
@@ -7,6 +8,8 @@ use serenity::model::Timestamp;
 use serenity::prelude::Context;
 
 use rdbrot::{Command, CommandFuture, LogError, MakeEmbed, THEME_COLOR};
+
+const EMBED_DIVIDER: &str = "────────────────────────────";
 
 pub fn init() -> Command {
     Command {
@@ -88,7 +91,12 @@ fn RunSlash<'a>(CTX: &'a Context, INTERACTION: &'a CommandInteraction) -> Comman
             return;
         }
 
-        if TARGET_ID == CTX.cache.current_user().id {
+        let (BOT_NAME, BOT_AVATAR, BOT_ID) = {
+            let BOT = CTX.cache.current_user();
+            (BOT.name.clone(), BOT.face(), BOT.id)
+        };
+
+        if TARGET_ID == BOT_ID {
             ReplyError(CTX, INTERACTION, "I cannot kick myself.").await;
             return;
         }
@@ -117,12 +125,19 @@ fn RunSlash<'a>(CTX: &'a Context, INTERACTION: &'a CommandInteraction) -> Comman
             Err(_) => (String::from("this server"), None),
         };
 
+        let mut dmAuthor = CreateEmbedAuthor::new(format!("{GUILD_NAME} Moderation"));
+        if let Some(ref ICON) = GUILD_ICON {
+            dmAuthor = dmAuthor.icon_url(ICON);
+        }
+
         let mut dmEmbed = CreateEmbed::new()
             .color(0xDC143C)
+            .author(dmAuthor)
             .title("You Have Been Kicked")
-            .description(format!("You were kicked from **{GUILD_NAME}**."))
-            .field("❯ Reason", REASON, false)
+            .description(format!("You were kicked from **{GUILD_NAME}**.\n{EMBED_DIVIDER}"))
+            .field("❯ Reason", REASON, true)
             .field("❯ Moderator", &INTERACTION.user.name, true)
+            .footer(CreateEmbedFooter::new("Moderation Notice"))
             .timestamp(Timestamp::now());
 
         if let Some(ICON) = GUILD_ICON {
@@ -149,15 +164,26 @@ fn RunSlash<'a>(CTX: &'a Context, INTERACTION: &'a CommandInteraction) -> Comman
         let DM_STATUS = if DM_SENT {
             "DM sent with reason."
         } else {
-            "Could not DM user (DMs may be disabled)."
+            "Could not DM user (DMs disabled)."
         };
 
         let REPLY_EMBED = CreateEmbed::new()
             .color(THEME_COLOR)
+            .author(
+                CreateEmbedAuthor::new(format!("{BOT_NAME} Moderation")).icon_url(&BOT_AVATAR),
+            )
             .title("Member Kicked")
-            .description(format!("**{}** has been kicked.", TARGET_MEMBER.user.name))
-            .field("❯ Reason", REASON, false)
+            .description(format!(
+                "**{}** has been kicked.\n{EMBED_DIVIDER}",
+                TARGET_MEMBER.user.name
+            ))
+            .thumbnail(TARGET_MEMBER.user.face())
+            .field("❯ Reason", REASON, true)
             .field("❯ DM Status", DM_STATUS, true)
+            .footer(CreateEmbedFooter::new(format!(
+                "Moderator: {}",
+                INTERACTION.user.name
+            )))
             .timestamp(Timestamp::now());
 
         if let Err(ERR) = INTERACTION
