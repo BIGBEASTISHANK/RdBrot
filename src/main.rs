@@ -12,7 +12,7 @@ use serenity::prelude::*;
 
 use rdbrot::{
     FindCommand, GetCommands, GetSettings, InitCommands, InitSettings, LogCommand, LogError,
-    LogInfo, PrintCliHelp, SettingsError,
+    LogInfo, PrintCliHelp, PrintCliVersion, SettingsError,
 };
 
 struct BotHandler;
@@ -74,6 +74,10 @@ async fn main() {
     if let Err(ERR) = InitSettings() {
         if ERR == SettingsError::HelpRequested {
             PrintCliHelp();
+            return;
+        }
+        if ERR == SettingsError::VersionRequested {
+            PrintCliVersion();
             return;
         }
         LogError("INIT", &format!("Failed to initialize settings: {ERR}"));

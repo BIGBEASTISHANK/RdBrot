@@ -12,6 +12,7 @@ use serenity::model::application::CommandInteraction;
 use serenity::model::id::{ApplicationId, ChannelId, UserId};
 use serenity::prelude::{Context, GatewayIntents};
 
+pub const BOT_VERSION: &str = env!("CARGO_PKG_VERSION");
 pub const THEME_COLOR: u32 = 0x00f2ff;
 const LOG_DIVIDER: &str = "──────────────────────────────────────────────────";
 
@@ -34,6 +35,7 @@ static GLOBAL_COMMANDS: OnceLock<Vec<Command>> = OnceLock::new();
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum SettingsError {
     HelpRequested,
+    VersionRequested,
     MissingToken,
     InvalidEnv { name: &'static str, value: String },
     InvalidArg(String),
@@ -44,6 +46,7 @@ impl fmt::Display for SettingsError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             Self::HelpRequested => write!(f, "help requested"),
+            Self::VersionRequested => write!(f, "version requested"),
             Self::MissingToken => {
                 write!(f, "missing bot token: pass --token \"<TOKEN>\" or set DISCORD_TOKEN")
             }
@@ -125,6 +128,8 @@ where
     while let Some(ARG) = iter.next() {
         if ARG == "--help" || ARG == "-h" {
             return Err(SettingsError::HelpRequested);
+        } else if ARG == "--version" || ARG == "-v" || ARG == "-V" {
+            return Err(SettingsError::VersionRequested);
         } else if ARG == "--token" {
             cli.token = Some(ReadFlagValue(&mut iter, "--token")?);
         } else if let Some(VALUE) = ARG.strip_prefix("--token=") {
@@ -176,6 +181,10 @@ fn ParseOptionalU64(RAW: Option<String>, NAME: &'static str) -> Result<Option<u6
     }
 }
 
+pub fn PrintCliVersion() {
+    println!("RdBrot v{BOT_VERSION}");
+}
+
 pub fn PrintCliHelp() {
     println!(
         "\
@@ -186,6 +195,7 @@ USAGE:
 
 OPTIONS:
     -h, --help                     Show this help message and exit
+    -v, --version                  Show version and exit
         --token <TOKEN>            Discord bot token (overrides DISCORD_TOKEN)
         --application-id <ID>      Discord Application ID (overrides APPLICATION_ID)
         --owner-id <ID>            Bot owner User ID (overrides OWNER_ID)

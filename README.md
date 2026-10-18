@@ -9,7 +9,7 @@ A general-purpose Discord bot built in Rust using [Serenity](https://github.com/
 - **Auto-Generated Help:** Built-in `/help [command]` dynamically reads all registered commands, their descriptions, and usage.
 - **Themed Embeds:** Consistent `#00f2ff` embed styling via shared helpers in `src/lib.rs`.
 - **Colored Terminal Logs:** Command executions, bot readiness, slash command registration, and errors are logged to the terminal with color-coded tags and dividers.
-- **CLI & Env Configuration:** Configure every setting via CLI flags (`--token`, `--application-id`, `--owner-id`, `--help`) or environment variables.
+- **CLI & Env Configuration:** Configure every setting via CLI flags (`--token`, `--application-id`, `--owner-id`, `--help`, `--version`) or environment variables.
 
 Pass the token directly using the `--token` flag:
 
@@ -28,6 +28,7 @@ DISCORD_TOKEN="your-bot-token" cargo run
 | CLI Flag | Env Var | Required | Description |
 | --- | --- | --- | --- |
 | `-h`, `--help` | - | No | Show CLI help message and exit |
+| `-v`, `--version` | - | No | Show bot version and exit |
 | `--token <TOKEN>` | `DISCORD_TOKEN` | Yes* | Discord bot token (flag overrides env var) |
 | `--application-id <ID>` | `APPLICATION_ID` | No | Optional Discord Application ID (flag overrides env var) |
 | `--owner-id <ID>` | `OWNER_ID` | No | Optional bot owner User ID (flag overrides env var) |

@@ -7,7 +7,8 @@ use serenity::model::Timestamp;
 use serenity::prelude::Context;
 
 use rdbrot::{
-    Command, CommandFuture, FindCommand, GetCommands, LogError, MakeEmbed, THEME_COLOR,
+    BOT_VERSION, Command, CommandFuture, FindCommand, GetCommands, LogError, MakeEmbed,
+    THEME_COLOR,
 };
 
 pub fn init() -> Command {
@@ -51,6 +52,7 @@ fn BuildHelpEmbed(CTX: &Context, TARGET: Option<&str>) -> CreateEmbed {
                 .field("❯ Usage", format!("`/{}`", CMD.callname), true)
                 .field("❯ Category", CMD.category, true)
                 .thumbnail(&BOT_AVATAR)
+                .footer(CreateEmbedFooter::new(format!("v{BOT_VERSION}")))
                 .timestamp(Timestamp::now());
         }
 
@@ -78,7 +80,7 @@ fn BuildHelpEmbed(CTX: &Context, TARGET: Option<&str>) -> CreateEmbed {
         ))
         .thumbnail(&BOT_AVATAR)
         .footer(CreateEmbedFooter::new(format!(
-            "{} commands available",
+            "v{BOT_VERSION}  •  {} commands available",
             COMMANDS.len()
         )))
         .timestamp(Timestamp::now());
