@@ -23,6 +23,7 @@ pub struct Command {
     pub name: &'static str,
     pub description: &'static str,
     pub callname: &'static str,
+    pub category: &'static str,
     pub slash_handler: SlashHandler,
     pub register: Option<fn(CreateCommand) -> CreateCommand>,
 }

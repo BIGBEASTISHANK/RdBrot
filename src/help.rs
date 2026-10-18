@@ -15,6 +15,7 @@ pub fn init() -> Command {
         name: "Help",
         description: "Shows all available commands or info about a specific command",
         callname: "help",
+        category: "General",
         slash_handler: RunSlash,
         register: Some(RegisterSlash),
     }
@@ -48,7 +49,7 @@ fn BuildHelpEmbed(CTX: &Context, TARGET: Option<&str>) -> CreateEmbed {
                 .title(CMD.name)
                 .description(format!("{}\n{EMBED_DIVIDER}", CMD.description))
                 .field("❯ Usage", format!("`/{}`", CMD.callname), true)
-                .field("❯ Command", format!("`{}`", CMD.callname), true)
+                .field("❯ Category", CMD.category, true)
                 .thumbnail(&BOT_AVATAR)
                 .timestamp(Timestamp::now());
         }
@@ -59,17 +60,16 @@ fn BuildHelpEmbed(CTX: &Context, TARGET: Option<&str>) -> CreateEmbed {
     }
 
     let COMMANDS = GetCommands();
-    let LIST = if COMMANDS.is_empty() {
-        String::from("No commands registered.")
-    } else {
-        COMMANDS
-            .iter()
-            .map(|CMD| format!("• **`/{}`** — {}", CMD.callname, CMD.description))
-            .collect::<Vec<String>>()
-            .join("\n")
-    };
+    let mut sections: Vec<(&'static str, Vec<&Command>)> = Vec::new();
+    for CMD in COMMANDS {
+        if let Some((_, GROUP)) = sections.iter_mut().find(|(CAT, _)| *CAT == CMD.category) {
+            GROUP.push(CMD);
+        } else {
+            sections.push((CMD.category, vec![CMD]));
+        }
+    }
 
-    CreateEmbed::new()
+    let mut embed = CreateEmbed::new()
         .color(THEME_COLOR)
         .author(CreateEmbedAuthor::new(format!("{BOT_NAME} Help")).icon_url(&BOT_AVATAR))
         .title(format!("{BOT_NAME} Commands"))
@@ -77,12 +77,32 @@ fn BuildHelpEmbed(CTX: &Context, TARGET: Option<&str>) -> CreateEmbed {
             "Use `/help <command>` for details on a specific command.\n{EMBED_DIVIDER}"
         ))
         .thumbnail(&BOT_AVATAR)
-        .field("❯ Commands", format!("{LIST}\n{EMBED_DIVIDER}"), false)
         .footer(CreateEmbedFooter::new(format!(
             "{} commands available",
             COMMANDS.len()
         )))
-        .timestamp(Timestamp::now())
+        .timestamp(Timestamp::now());
+
+    if sections.is_empty() {
+        embed = embed.field("❯ Commands", "No commands registered.", false);
+    } else {
+        let TOTAL = sections.len();
+        for (IDX, (CATEGORY, GROUP)) in sections.into_iter().enumerate() {
+            let LIST = GROUP
+                .into_iter()
+                .map(|CMD| format!("• **`/{}`** - {}", CMD.callname, CMD.description))
+                .collect::<Vec<String>>()
+                .join("\n");
+            let VALUE = if IDX + 1 == TOTAL {
+                format!("{LIST}\n{EMBED_DIVIDER}")
+            } else {
+                LIST
+            };
+            embed = embed.field(format!("❯ {CATEGORY}"), VALUE, false);
+        }
+    }
+
+    embed
 }
 
 fn RunSlash<'a>(CTX: &'a Context, INTERACTION: &'a CommandInteraction) -> CommandFuture<'a> {

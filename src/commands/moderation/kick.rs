@@ -16,6 +16,7 @@ pub fn init() -> Command {
         name: "Kick",
         description: "Kicks a user from the server and sends them the reason in DM",
         callname: "kick",
+        category: "Moderation",
         slash_handler: RunSlash,
         register: Some(RegisterSlash),
     }

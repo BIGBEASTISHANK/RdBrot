@@ -80,8 +80,8 @@ async fn main() {
         std::process::exit(1);
     }
 
-    let mut allCommands = commands::AllCommands();
-    allCommands.push(help::init());
+    let mut allCommands = vec![help::init()];
+    allCommands.extend(commands::AllCommands());
 
     if let Err(ERR) = InitCommands(allCommands) {
         LogError("INIT", &format!("Failed to initialize commands: {ERR}"));

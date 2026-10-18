@@ -13,6 +13,7 @@ pub fn init() -> Command {
         name: "Ping",
         description: "Shows the server latency",
         callname: "ping",
+        category: "Utility",
         slash_handler: RunSlash,
         register: None,
     }

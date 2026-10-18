@@ -1,14 +1,16 @@
-macro_rules! RegisterCommands {
-    ($($CMD:ident),* $(,)?) => {
-        $(pub mod $CMD;)*
+macro_rules! RegisterSections {
+    ($($SEC:ident),* $(,)?) => {
+        $(pub mod $SEC;)*
 
         pub fn AllCommands() -> Vec<rdbrot::Command> {
-            vec![$($CMD::init()),*]
+            let mut all = Vec::new();
+            $(all.extend($SEC::AllCommands());)*
+            all
         }
     };
 }
 
-RegisterCommands!(
-    ping,
-    kick,
+RegisterSections!(
+    moderation,
+    utility,
 );

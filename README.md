@@ -5,7 +5,7 @@ A general-purpose Discord bot built in Rust using [Serenity](https://github.com/
 ## Features
 
 - **Slash (`/`) Commands:** All commands are automatically registered as global Discord slash commands on startup.
-- **Modular Command Registry:** Drop a new command file in `src/commands/` with an `init()` function and register it in `src/commands/mod.rs` — slash registration and dispatch happen automatically.
+- **Modular Command Registry:** Organize commands into category folders under `src/commands/<section>/` with an `init()` function and register them in `mod.rs`: slash registration and dispatch happen automatically.
 - **Auto-Generated Help:** Built-in `/help [command]` dynamically reads all registered commands, their descriptions, and usage.
 - **Themed Embeds:** Consistent `#00f2ff` embed styling via shared helpers in `src/lib.rs`.
 - **Colored Terminal Logs:** Command executions, bot readiness, slash command registration, and errors are logged to the terminal with color-coded tags and dividers.
@@ -27,7 +27,7 @@ DISCORD_TOKEN="your-bot-token" cargo run
 
 | CLI Flag | Env Var | Required | Description |
 | --- | --- | --- | --- |
-| `-h`, `--help` | — | No | Show CLI help message and exit |
+| `-h`, `--help` | - | No | Show CLI help message and exit |
 | `--token <TOKEN>` | `DISCORD_TOKEN` | Yes* | Discord bot token (flag overrides env var) |
 | `--application-id <ID>` | `APPLICATION_ID` | No | Optional Discord Application ID (flag overrides env var) |
 | `--owner-id <ID>` | `OWNER_ID` | No | Optional bot owner User ID (flag overrides env var) |
@@ -36,14 +36,15 @@ DISCORD_TOKEN="your-bot-token" cargo run
 
 ## Built-in Commands
 
-| Command | Slash | Description |
-| --- | --- | --- |
-| `Help` | `/help [command]` | Lists all registered commands or shows details for a specific command |
-| `Ping` | `/ping` | Measures and displays the REST API round-trip latency to Discord |
+| Category | Command | Slash | Description |
+| --- | --- | --- | --- |
+| `General` | `Help` | `/help [command]` | Lists all registered commands or shows details for a specific command |
+| `Moderation` | `Kick` | `/kick <user> [reason]` | Kicks a user from the server and sends them the reason in DM |
+| `Utility` | `Ping` | `/ping` | Measures and displays the REST API round-trip latency to Discord |
 
 ## Adding a New Command
 
-1. Create `src/commands/<name>.rs` with an `init() -> Command` function:
+1. Create `src/commands/<section>/<name>.rs` (for example, `src/commands/utility/example.rs`) with an `init() -> Command` function:
 
 ```rust
 use serenity::model::application::CommandInteraction;
@@ -56,6 +57,7 @@ pub fn init() -> Command {
         name: "Example",
         description: "Example command description",
         callname: "example",
+        category: "Utility",
         slash_handler: RunSlash,
         register: None,
     }
@@ -68,7 +70,7 @@ fn RunSlash<'a>(CTX: &'a Context, INTERACTION: &'a CommandInteraction) -> Comman
 }
 ```
 
-2. Add `<name>,` to `RegisterCommands!` in `src/commands/mod.rs`:
+2. Add `<name>,` to `RegisterCommands!` in `src/commands/<section>/mod.rs`:
 
 ```rust
 RegisterCommands!(
@@ -77,15 +79,18 @@ RegisterCommands!(
 );
 ```
 
+*(If adding a new category folder, also add its `mod.rs` and register the section in `RegisterSections!` inside `src/commands/mod.rs`.)*
+
 3. Build and run with `cargo run -- --token "your-bot-token"`.
 
 ## Versioning
 
-RdBrot uses the `[MAJOR].[COMMAND].[Existing Command Update]` versioning convention:
+RdBrot uses the `[MAJOR].[MINOR].[COMMAND]+[Command updated]` versioning convention (SemVer-compatible for `Cargo.toml`):
 
 - **MAJOR:** Breaking or major architectural changes
+- **MINOR:** Core feature or behavior updates
 - **COMMAND:** Number of commands / newly added commands
-- **Existing Command Update:** Updates or fixes to existing commands
+- **Command updated:** Updates or fixes to existing commands
 
 ## License
 
