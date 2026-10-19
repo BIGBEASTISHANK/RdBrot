@@ -42,6 +42,7 @@ DISCORD_TOKEN="your-bot-token" cargo run
 | `General` | `Help` | `/help [command]` | Lists all registered commands or shows details for a specific command |
 | `Moderation` | `Kick` | `/kick <user> [reason]` | Kicks a user from the server and sends them the reason in DM |
 | `Utility` | `Ping` | `/ping` | Measures and displays the REST API round-trip latency to Discord |
+| `Fun` | `8Ball` | `/8ball <question>` | Ask the magic 8-ball a question |
 
 ## Adding a New Command
 

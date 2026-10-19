@@ -92,9 +92,9 @@ fn BuildHelpEmbed(CTX: &Context, TARGET: Option<&str>) -> CreateEmbed {
         for (IDX, (CATEGORY, GROUP)) in sections.into_iter().enumerate() {
             let LIST = GROUP
                 .into_iter()
-                .map(|CMD| format!("• **`/{}`** - {}", CMD.callname, CMD.description))
+                .map(|CMD| format!("`/{}`", CMD.callname))
                 .collect::<Vec<String>>()
-                .join("\n");
+                .join("  •  ");
             let VALUE = if IDX + 1 == TOTAL {
                 format!("{LIST}\n{EMBED_DIVIDER}")
             } else {
