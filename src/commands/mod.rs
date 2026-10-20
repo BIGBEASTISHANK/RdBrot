@@ -12,6 +12,7 @@ macro_rules! RegisterSections {
 
 RegisterSections!(
     fun,
+    games,
     moderation,
     utility,
 );
