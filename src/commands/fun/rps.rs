@@ -22,7 +22,7 @@ pub fn init() -> Command {
         name: "Rock Paper Scissors",
         description: "Play Rock Paper Scissors against the bot",
         callname: "rps",
-        category: "Games",
+        category: "Fun",
         slash_handler: RunSlash,
         register: Some(RegisterSlash),
     }

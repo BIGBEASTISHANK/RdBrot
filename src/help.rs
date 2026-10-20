@@ -80,7 +80,7 @@ fn BuildHelpEmbed(CTX: &Context, TARGET: Option<&str>) -> CreateEmbed {
         ))
         .thumbnail(&BOT_AVATAR)
         .footer(CreateEmbedFooter::new(format!(
-            "v{BOT_VERSION}  •  {} commands available",
+            "v{BOT_VERSION} | {} commands available",
             COMMANDS.len()
         )))
         .timestamp(Timestamp::now());
@@ -94,7 +94,7 @@ fn BuildHelpEmbed(CTX: &Context, TARGET: Option<&str>) -> CreateEmbed {
                 .into_iter()
                 .map(|CMD| format!("`/{}`", CMD.callname))
                 .collect::<Vec<String>>()
-                .join("  •  ");
+                .join(" | ");
             let VALUE = if IDX + 1 == TOTAL {
                 format!("{LIST}\n{EMBED_DIVIDER}")
             } else {
