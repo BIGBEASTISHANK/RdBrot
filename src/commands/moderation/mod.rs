@@ -12,4 +12,5 @@ RegisterCommands!(
     kick,
     ban,
     unban,
+    clear,
 );

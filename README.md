@@ -43,6 +43,7 @@ DISCORD_TOKEN="your-bot-token" cargo run
 | `Fun` | `8Ball` | `/8ball <question>` | Ask the magic 8-ball a question |
 | `Fun` | `Rock Paper Scissors` | `/rps <choice>` | Play Rock Paper Scissors against the bot |
 | `Moderation` | `Ban` | `/ban <user> [reason]` | Bans a user from the server and sends them the reason in DM |
+| `Moderation` | `Clear` | `/clear <amount>` | Bulk deletes between 1 and 100 recent messages in this channel |
 | `Moderation` | `Kick` | `/kick <user> [reason]` | Kicks a user from the server and sends them the reason in DM |
 | `Moderation` | `Unban` | `/unban <user> [reason]` | Unbans a user from the server by their User ID |
 | `Utility` | `Avatar` | `/avatar [user]` | Shows your avatar or another user's avatar |
