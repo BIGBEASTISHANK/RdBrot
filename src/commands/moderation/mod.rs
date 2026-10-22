@@ -10,4 +10,6 @@ macro_rules! RegisterCommands {
 
 RegisterCommands!(
     kick,
+    ban,
+    unban,
 );

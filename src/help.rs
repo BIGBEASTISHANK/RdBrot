@@ -92,7 +92,7 @@ fn BuildHelpEmbed(CTX: &Context, TARGET: Option<&str>) -> CreateEmbed {
         for (IDX, (CATEGORY, GROUP)) in sections.into_iter().enumerate() {
             let LIST = GROUP
                 .into_iter()
-                .map(|CMD| format!("`/{}`", CMD.callname))
+                .map(|CMD| format!("`{}`", CMD.callname))
                 .collect::<Vec<String>>()
                 .join(" | ");
             let VALUE = if IDX + 1 == TOTAL {

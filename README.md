@@ -42,7 +42,9 @@ DISCORD_TOKEN="your-bot-token" cargo run
 | `General` | `Help` | `/help [command]` | Lists all registered commands or shows details for a specific command |
 | `Fun` | `8Ball` | `/8ball <question>` | Ask the magic 8-ball a question |
 | `Fun` | `Rock Paper Scissors` | `/rps <choice>` | Play Rock Paper Scissors against the bot |
+| `Moderation` | `Ban` | `/ban <user> [reason]` | Bans a user from the server and sends them the reason in DM |
 | `Moderation` | `Kick` | `/kick <user> [reason]` | Kicks a user from the server and sends them the reason in DM |
+| `Moderation` | `Unban` | `/unban <user> [reason]` | Unbans a user from the server by their User ID |
 | `Utility` | `Avatar` | `/avatar [user]` | Shows your avatar or another user's avatar |
 | `Utility` | `Ping` | `/ping` | Measures and displays the REST API round-trip latency to Discord |
 
