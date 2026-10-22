@@ -1,5 +1,6 @@
 #![allow(non_snake_case)]
 
+use std::collections::HashMap;
 use std::env;
 use std::fmt;
 use std::future::Future;
@@ -9,7 +10,8 @@ use std::sync::OnceLock;
 use colorized::{Color, Colors};
 use serenity::builder::{CreateCommand, CreateEmbed};
 use serenity::model::application::CommandInteraction;
-use serenity::model::id::{ApplicationId, ChannelId, UserId};
+use serenity::model::guild::{Member, PartialGuild, Role};
+use serenity::model::id::{ApplicationId, ChannelId, RoleId, UserId};
 use serenity::model::permissions::Permissions;
 use serenity::prelude::{Context, GatewayIntents};
 
@@ -245,6 +247,51 @@ pub fn FindCommand(CALLNAME: &str) -> Option<&'static Command> {
 
 pub fn MakeEmbed(DESCRIPTION: impl Into<String>) -> CreateEmbed {
     CreateEmbed::new().color(THEME_COLOR).description(DESCRIPTION)
+}
+
+fn HighestRolePos(MEMBER: &Member, ROLES: &HashMap<RoleId, Role>) -> i32 {
+    MEMBER
+        .roles
+        .iter()
+        .filter_map(|ID| ROLES.get(ID))
+        .map(|R| R.position as i32)
+        .max()
+        .unwrap_or(-1)
+}
+
+pub fn CheckHierarchy(
+    GUILD: &PartialGuild,
+    BOT_MEMBER: &Member,
+    INVOKER_ID: UserId,
+    INVOKER_MEMBER: Option<&Member>,
+    TARGET_MEMBER: &Member,
+    ACTION: &str,
+) -> Result<(), String> {
+    if TARGET_MEMBER.user.id == GUILD.owner_id {
+        return Err(format!("Cannot {ACTION} the server owner."));
+    }
+
+    let TARGET_POS = HighestRolePos(TARGET_MEMBER, &GUILD.roles);
+    let BOT_POS = HighestRolePos(BOT_MEMBER, &GUILD.roles);
+
+    if TARGET_POS >= BOT_POS {
+        return Err(format!(
+            "I cannot {ACTION} this member because their role is higher than or equal to mine."
+        ));
+    }
+
+    if INVOKER_ID != GUILD.owner_id {
+        if let Some(MOD_MEMBER) = INVOKER_MEMBER {
+            let MOD_POS = HighestRolePos(MOD_MEMBER, &GUILD.roles);
+            if TARGET_POS >= MOD_POS {
+                return Err(format!(
+                    "You cannot {ACTION} a member whose role is higher than or equal to yours."
+                ));
+            }
+        }
+    }
+
+    Ok(())
 }
 
 pub fn LogDivider() {

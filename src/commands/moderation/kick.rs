@@ -7,7 +7,7 @@ use serenity::model::permissions::Permissions;
 use serenity::model::Timestamp;
 use serenity::prelude::Context;
 
-use rdbrot::{Command, CommandFuture, LogError, MakeEmbed, THEME_COLOR};
+use rdbrot::{CheckHierarchy, Command, CommandFuture, LogError, MakeEmbed, THEME_COLOR};
 
 const EMBED_DIVIDER: &str = "────────────────────────────";
 
@@ -109,10 +109,38 @@ fn RunSlash<'a>(CTX: &'a Context, INTERACTION: &'a CommandInteraction) -> Comman
             }
         };
 
-        let (GUILD_NAME, GUILD_ICON) = match GUILD_ID.to_partial_guild(&CTX.http).await {
-            Ok(G) => (G.name.clone(), G.icon_url()),
-            Err(_) => (String::from("this server"), None),
+        let GUILD = match GUILD_ID.to_partial_guild(&CTX.http).await {
+            Ok(G) => G,
+            Err(ERR) => {
+                LogError("KICK", &format!("Failed to fetch guild {GUILD_ID}: {ERR:?}"));
+                ReplyError(CTX, INTERACTION, "Could not fetch server information.").await;
+                return;
+            }
         };
+
+        let BOT_MEMBER = match GUILD_ID.member(&CTX.http, BOT_ID).await {
+            Ok(M) => M,
+            Err(ERR) => {
+                LogError("KICK", &format!("Failed to fetch bot member: {ERR:?}"));
+                ReplyError(CTX, INTERACTION, "Could not verify my server permissions.").await;
+                return;
+            }
+        };
+
+        if let Err(MSG) = CheckHierarchy(
+            &GUILD,
+            &BOT_MEMBER,
+            INTERACTION.user.id,
+            INTERACTION.member.as_deref(),
+            &TARGET_MEMBER,
+            "kick",
+        ) {
+            ReplyError(CTX, INTERACTION, &MSG).await;
+            return;
+        }
+
+        let GUILD_NAME = GUILD.name.clone();
+        let GUILD_ICON = GUILD.icon_url();
 
         let mut dmAuthor = CreateEmbedAuthor::new(format!("{GUILD_NAME} Moderation"));
         if let Some(ref ICON) = GUILD_ICON {
