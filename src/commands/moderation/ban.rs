@@ -17,30 +17,29 @@ pub fn init() -> Command {
         description: "Bans a user from the server and sends them the reason in DM",
         callname: "ban",
         category: "Moderation",
+        permissions: Permissions::BAN_MEMBERS,
         slash_handler: RunSlash,
         register: Some(RegisterSlash),
     }
 }
 
 fn RegisterSlash(CMD: CreateCommand) -> CreateCommand {
-    CMD.default_member_permissions(Permissions::BAN_MEMBERS)
-        .dm_permission(false)
-        .add_option(
-            CreateCommandOption::new(
-                CommandOptionType::User,
-                "user",
-                "The user to ban",
-            )
-            .required(true),
+    CMD.add_option(
+        CreateCommandOption::new(
+            CommandOptionType::User,
+            "user",
+            "The user to ban",
         )
-        .add_option(
-            CreateCommandOption::new(
-                CommandOptionType::String,
-                "reason",
-                "Reason for banning the user",
-            )
-            .required(false),
+        .required(true),
+    )
+    .add_option(
+        CreateCommandOption::new(
+            CommandOptionType::String,
+            "reason",
+            "Reason for banning the user",
         )
+        .required(false),
+    )
 }
 
 async fn ReplyError(CTX: &Context, INTERACTION: &CommandInteraction, MSG: &str) {
@@ -64,17 +63,6 @@ fn RunSlash<'a>(CTX: &'a Context, INTERACTION: &'a CommandInteraction) -> Comman
             ReplyError(CTX, INTERACTION, "This command can only be used in a server.").await;
             return;
         };
-
-        let HAS_PERM = INTERACTION
-            .member
-            .as_ref()
-            .and_then(|M| M.permissions)
-            .is_some_and(|P| P.ban_members());
-
-        if !HAS_PERM {
-            ReplyError(CTX, INTERACTION, "You do not have permission to ban members.").await;
-            return;
-        }
 
         let Some(TARGET_ID) = INTERACTION
             .data

@@ -10,6 +10,7 @@ use colorized::{Color, Colors};
 use serenity::builder::{CreateCommand, CreateEmbed};
 use serenity::model::application::CommandInteraction;
 use serenity::model::id::{ApplicationId, ChannelId, UserId};
+use serenity::model::permissions::Permissions;
 use serenity::prelude::{Context, GatewayIntents};
 
 pub const BOT_VERSION: &str = env!("CARGO_PKG_VERSION");
@@ -25,6 +26,7 @@ pub struct Command {
     pub description: &'static str,
     pub callname: &'static str,
     pub category: &'static str,
+    pub permissions: Permissions,
     pub slash_handler: SlashHandler,
     pub register: Option<fn(CreateCommand) -> CreateCommand>,
 }

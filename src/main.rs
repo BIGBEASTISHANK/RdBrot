@@ -5,14 +5,17 @@ mod help;
 
 use serenity::all::Command as SerenityCommand;
 use serenity::async_trait;
-use serenity::builder::CreateCommand;
-use serenity::model::application::Interaction;
+use serenity::builder::{
+    CreateCommand, CreateInteractionResponse, CreateInteractionResponseMessage,
+};
+use serenity::model::application::{CommandInteraction, Interaction};
 use serenity::model::gateway::Ready;
+use serenity::model::Timestamp;
 use serenity::prelude::*;
 
 use rdbrot::{
-    FindCommand, GetCommands, GetSettings, InitCommands, InitSettings, LogCommand, LogError,
-    LogInfo, PrintCliHelp, PrintCliVersion, SettingsError,
+    Command, FindCommand, GetCommands, GetSettings, InitCommands, InitSettings, LogCommand,
+    LogError, LogInfo, MakeEmbed, PrintCliHelp, PrintCliVersion, SettingsError,
 };
 
 struct BotHandler;
@@ -22,6 +25,9 @@ impl EventHandler for BotHandler {
     async fn interaction_create(&self, CTX: Context, INTERACTION: Interaction) {
         if let Interaction::Command(CMD_INTERACTION) = INTERACTION {
             if let Some(CMD) = FindCommand(&CMD_INTERACTION.data.name) {
+                if !CheckCommandPermissions(&CTX, &CMD_INTERACTION, CMD).await {
+                    return;
+                }
                 LogCommand(
                     "SLASH",
                     &format!("/{}", CMD.callname),
@@ -40,10 +46,15 @@ impl EventHandler for BotHandler {
         let SLASH_COMMANDS: Vec<CreateCommand> = GetCommands()
             .iter()
             .map(|CMD| {
-                let BASE = CreateCommand::new(CMD.callname).description(CMD.description);
+                let mut base = CreateCommand::new(CMD.callname).description(CMD.description);
+                if !CMD.permissions.is_empty() {
+                    base = base
+                        .default_member_permissions(CMD.permissions)
+                        .dm_permission(false);
+                }
                 match CMD.register {
-                    Some(REGISTER) => REGISTER(BASE),
-                    None => BASE,
+                    Some(REGISTER) => REGISTER(base),
+                    None => base,
                 }
             })
             .collect();
@@ -54,6 +65,51 @@ impl EventHandler for BotHandler {
         } else {
             LogInfo("SLASH", &format!("Registered {COUNT} global command(s)"));
         }
+    }
+}
+
+async fn CheckCommandPermissions(
+    CTX: &Context,
+    INTERACTION: &CommandInteraction,
+    CMD: &Command,
+) -> bool {
+    if CMD.permissions.is_empty() {
+        return true;
+    }
+
+    if INTERACTION.guild_id.is_none() {
+        SendPermissionDenied(CTX, INTERACTION, "This command can only be used in a server.").await;
+        return false;
+    }
+
+    let HAS_PERM = INTERACTION
+        .member
+        .as_ref()
+        .and_then(|M| M.permissions)
+        .is_some_and(|P| P.contains(CMD.permissions));
+
+    if !HAS_PERM {
+        SendPermissionDenied(
+            CTX,
+            INTERACTION,
+            "You do not have permission to use this command.",
+        )
+        .await;
+        return false;
+    }
+
+    true
+}
+
+async fn SendPermissionDenied(CTX: &Context, INTERACTION: &CommandInteraction, MSG: &str) {
+    let EMBED = MakeEmbed(MSG).color(0xDC143C).timestamp(Timestamp::now());
+    let RESPONSE = CreateInteractionResponse::Message(
+        CreateInteractionResponseMessage::new()
+            .embed(EMBED)
+            .ephemeral(true),
+    );
+    if let Err(ERR) = INTERACTION.create_response(&CTX.http, RESPONSE).await {
+        LogError("PERM", &format!("Error sending permission error: {ERR:?}"));
     }
 }
 

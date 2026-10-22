@@ -18,24 +18,23 @@ pub fn init() -> Command {
         description: "Bulk deletes between 1 and 100 recent messages in this channel",
         callname: "clear",
         category: "Moderation",
+        permissions: Permissions::MANAGE_MESSAGES,
         slash_handler: RunSlash,
         register: Some(RegisterSlash),
     }
 }
 
 fn RegisterSlash(CMD: CreateCommand) -> CreateCommand {
-    CMD.default_member_permissions(Permissions::MANAGE_MESSAGES)
-        .dm_permission(false)
-        .add_option(
-            CreateCommandOption::new(
-                CommandOptionType::Integer,
-                "amount",
-                "Number of messages to delete (1-100)",
-            )
-            .required(true)
-            .min_int_value(1)
-            .max_int_value(100),
+    CMD.add_option(
+        CreateCommandOption::new(
+            CommandOptionType::Integer,
+            "amount",
+            "Number of messages to delete (1-100)",
         )
+        .required(true)
+        .min_int_value(1)
+        .max_int_value(100),
+    )
 }
 
 async fn ReplyError(CTX: &Context, INTERACTION: &CommandInteraction, MSG: &str) {
@@ -57,22 +56,6 @@ fn RunSlash<'a>(CTX: &'a Context, INTERACTION: &'a CommandInteraction) -> Comman
 
         if INTERACTION.guild_id.is_none() {
             ReplyError(CTX, INTERACTION, "This command can only be used in a server.").await;
-            return;
-        }
-
-        let HAS_PERM = INTERACTION
-            .member
-            .as_ref()
-            .and_then(|M| M.permissions)
-            .is_some_and(|P| P.manage_messages());
-
-        if !HAS_PERM {
-            ReplyError(
-                CTX,
-                INTERACTION,
-                "You do not have permission to manage messages.",
-            )
-            .await;
             return;
         }
 

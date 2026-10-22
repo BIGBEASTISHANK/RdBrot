@@ -18,30 +18,29 @@ pub fn init() -> Command {
         description: "Unbans a user from the server by their User ID",
         callname: "unban",
         category: "Moderation",
+        permissions: Permissions::BAN_MEMBERS,
         slash_handler: RunSlash,
         register: Some(RegisterSlash),
     }
 }
 
 fn RegisterSlash(CMD: CreateCommand) -> CreateCommand {
-    CMD.default_member_permissions(Permissions::BAN_MEMBERS)
-        .dm_permission(false)
-        .add_option(
-            CreateCommandOption::new(
-                CommandOptionType::String,
-                "user",
-                "The User ID (or mention) of the user to unban",
-            )
-            .required(true),
+    CMD.add_option(
+        CreateCommandOption::new(
+            CommandOptionType::String,
+            "user",
+            "The User ID (or mention) of the user to unban",
         )
-        .add_option(
-            CreateCommandOption::new(
-                CommandOptionType::String,
-                "reason",
-                "Reason for unbanning the user",
-            )
-            .required(false),
+        .required(true),
+    )
+    .add_option(
+        CreateCommandOption::new(
+            CommandOptionType::String,
+            "reason",
+            "Reason for unbanning the user",
         )
+        .required(false),
+    )
 }
 
 fn ParseUserId(RAW: &str) -> Option<UserId> {
@@ -74,17 +73,6 @@ fn RunSlash<'a>(CTX: &'a Context, INTERACTION: &'a CommandInteraction) -> Comman
             ReplyError(CTX, INTERACTION, "This command can only be used in a server.").await;
             return;
         };
-
-        let HAS_PERM = INTERACTION
-            .member
-            .as_ref()
-            .and_then(|M| M.permissions)
-            .is_some_and(|P| P.ban_members());
-
-        if !HAS_PERM {
-            ReplyError(CTX, INTERACTION, "You do not have permission to unban members.").await;
-            return;
-        }
 
         let Some(TARGET_ID) = INTERACTION
             .data

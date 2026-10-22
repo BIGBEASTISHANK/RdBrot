@@ -3,6 +3,7 @@ use serenity::builder::{
     CreateInteractionResponse, CreateInteractionResponseMessage,
 };
 use serenity::model::application::{CommandInteraction, CommandOptionType};
+use serenity::model::permissions::Permissions;
 use serenity::model::Timestamp;
 use serenity::prelude::Context;
 
@@ -16,6 +17,7 @@ pub fn init() -> Command {
         description: "Shows your avatar or another user's avatar",
         callname: "avatar",
         category: "Utility",
+        permissions: Permissions::empty(),
         slash_handler: RunSlash,
         register: Some(RegisterSlash),
     }

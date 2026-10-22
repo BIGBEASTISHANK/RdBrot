@@ -5,6 +5,7 @@ use serenity::builder::{
     CreateEmbedFooter, CreateInteractionResponse, CreateInteractionResponseMessage,
 };
 use serenity::model::application::{CommandInteraction, CommandOptionType};
+use serenity::model::permissions::Permissions;
 use serenity::model::Timestamp;
 use serenity::prelude::Context;
 
@@ -42,6 +43,7 @@ pub fn init() -> Command {
         description: "Ask the magic 8-ball a question",
         callname: "8ball",
         category: "Fun",
+        permissions: Permissions::empty(),
         slash_handler: RunSlash,
         register: Some(RegisterSlash),
     }

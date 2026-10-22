@@ -5,6 +5,7 @@ use serenity::builder::{
     CreateInteractionResponse, CreateInteractionResponseMessage,
 };
 use serenity::model::application::{CommandInteraction, CommandOptionType};
+use serenity::model::permissions::Permissions;
 use serenity::model::Timestamp;
 use serenity::prelude::Context;
 
@@ -23,6 +24,7 @@ pub fn init() -> Command {
         description: "Play Rock Paper Scissors against the bot",
         callname: "rps",
         category: "Fun",
+        permissions: Permissions::empty(),
         slash_handler: RunSlash,
         register: Some(RegisterSlash),
     }

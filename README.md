@@ -55,6 +55,7 @@ DISCORD_TOKEN="your-bot-token" cargo run
 
 ```rust
 use serenity::model::application::CommandInteraction;
+use serenity::model::permissions::Permissions;
 use serenity::prelude::Context;
 
 use rdbrot::{Command, CommandFuture};
@@ -65,6 +66,7 @@ pub fn init() -> Command {
         description: "Example command description",
         callname: "example",
         category: "Utility",
+        permissions: Permissions::empty(),
         slash_handler: RunSlash,
         register: None,
     }

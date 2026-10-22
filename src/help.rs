@@ -3,6 +3,7 @@ use serenity::builder::{
     CreateInteractionResponse, CreateInteractionResponseMessage,
 };
 use serenity::model::application::{CommandInteraction, CommandOptionType};
+use serenity::model::permissions::Permissions;
 use serenity::model::Timestamp;
 use serenity::prelude::Context;
 
@@ -17,6 +18,7 @@ pub fn init() -> Command {
         description: "Shows all available commands or info about a specific command",
         callname: "help",
         category: "General",
+        permissions: Permissions::empty(),
         slash_handler: RunSlash,
         register: Some(RegisterSlash),
     }
