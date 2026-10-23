@@ -49,6 +49,7 @@ DISCORD_TOKEN="your-bot-token" cargo run
 | --- | --- | --- |
 | `8Ball` | `/8ball <question>` | Ask the magic 8-ball a question |
 | `Binary` | `/binary <text>` | Converts text into binary code |
+| `Dice` | `/dice` | Rolls two 6-sided dice |
 | `PP` | `/pp [user]` | Measures a user's pp size |
 | `Rock Paper Scissors` | `/rps <choice>` | Play Rock Paper Scissors against the bot |
 

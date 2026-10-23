@@ -13,4 +13,5 @@ RegisterCommands!(
     rps,
     binary,
     pp,
+    dice,
 );
