@@ -48,6 +48,7 @@ DISCORD_TOKEN="your-bot-token" cargo run
 | Command | Slash | Description |
 | --- | --- | --- |
 | `8Ball` | `/8ball <question>` | Ask the magic 8-ball a question |
+| `Binary` | `/binary <text>` | Converts text into binary code |
 | `Rock Paper Scissors` | `/rps <choice>` | Play Rock Paper Scissors against the bot |
 
 ### Moderation

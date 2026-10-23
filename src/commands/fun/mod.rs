@@ -11,4 +11,5 @@ macro_rules! RegisterCommands {
 RegisterCommands!(
     eightball,
     rps,
+    binary,
 );
