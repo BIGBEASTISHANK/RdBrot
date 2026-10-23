@@ -45,6 +45,7 @@ DISCORD_TOKEN="your-bot-token" cargo run
 | `Moderation` | `Ban` | `/ban <user> [reason]` | Bans a user from the server and sends them the reason in DM |
 | `Moderation` | `Clear` | `/clear <amount>` | Bulk deletes between 1 and 100 recent messages in this channel |
 | `Moderation` | `Kick` | `/kick <user> [reason]` | Kicks a user from the server and sends them the reason in DM |
+| `Moderation` | `Slowmode` | `/slowmode <seconds>` | Sets slowmode delay in seconds for the current channel (0 to disable) |
 | `Moderation` | `Unban` | `/unban <user> [reason]` | Unbans a user from the server by their User ID |
 | `Utility` | `Avatar` | `/avatar [user]` | Shows your avatar or another user's avatar |
 | `Utility` | `Ping` | `/ping` | Measures and displays the REST API round-trip latency to Discord |

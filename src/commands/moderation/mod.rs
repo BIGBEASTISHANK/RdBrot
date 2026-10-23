@@ -13,4 +13,5 @@ RegisterCommands!(
     ban,
     unban,
     clear,
+    slowmode,
 );
