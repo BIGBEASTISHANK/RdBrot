@@ -12,4 +12,5 @@ RegisterCommands!(
     eightball,
     rps,
     binary,
+    pp,
 );
