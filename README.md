@@ -57,6 +57,7 @@ DISCORD_TOKEN="your-bot-token" cargo run
 | `Ban` | `/ban <user> [reason]` | Bans a user from the server and sends them the reason in DM |
 | `Clear` | `/clear <amount>` | Bulk deletes between 1 and 100 recent messages in this channel |
 | `Kick` | `/kick <user> [reason]` | Kicks a user from the server and sends them the reason in DM |
+| `Nickname` | `/nickname <user> [name]` | Changes or resets a member's nickname in the server |
 | `Slowmode` | `/slowmode <seconds>` | Sets slowmode delay in seconds for the current channel (0 to disable) |
 | `Unban` | `/unban <user> [reason]` | Unbans a user from the server by their User ID |
 

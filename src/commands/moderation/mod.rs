@@ -14,4 +14,5 @@ RegisterCommands!(
     unban,
     clear,
     slowmode,
+    nickname,
 );
