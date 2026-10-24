@@ -41,6 +41,7 @@ DISCORD_TOKEN="your-bot-token" cargo run
 
 | Command | Slash | Description |
 | --- | --- | --- |
+| `Confess` | `/confess <message>` | Posts an anonymous confession in the current channel |
 | `Help` | `/help [command]` | Lists all registered commands or shows details for a specific command |
 
 ### Fun
