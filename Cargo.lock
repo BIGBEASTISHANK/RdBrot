@@ -1059,7 +1059,7 @@ dependencies = [
 
 [[package]]
 name = "rdbrot"
-version = "1.5.15+8"
+version = "1.5.16+8"
 dependencies = [
  "colorized",
  "serenity",

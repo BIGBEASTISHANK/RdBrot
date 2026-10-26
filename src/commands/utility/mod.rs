@@ -12,4 +12,5 @@ RegisterCommands!(
     ping,
     avatar,
     uptime,
+    servericon,
 );
