@@ -6,6 +6,7 @@ use std::fmt;
 use std::future::Future;
 use std::pin::Pin;
 use std::sync::OnceLock;
+use std::time::{Duration, Instant};
 
 use colorized::{Color, Colors};
 use serenity::builder::{CreateCommand, CreateEmbed};
@@ -35,6 +36,7 @@ pub struct Command {
 
 static GLOBAL_SETTINGS: OnceLock<Settings> = OnceLock::new();
 static GLOBAL_COMMANDS: OnceLock<Vec<Command>> = OnceLock::new();
+static START_TIME: OnceLock<Instant> = OnceLock::new();
 
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum SettingsError {
@@ -237,6 +239,14 @@ pub fn GetCommands() -> &'static [Command] {
         .get()
         .map(Vec::as_slice)
         .unwrap_or(&[])
+}
+
+pub fn InitUptime() {
+    let _ = START_TIME.set(Instant::now());
+}
+
+pub fn GetUptime() -> Duration {
+    START_TIME.get().map(Instant::elapsed).unwrap_or_default()
 }
 
 pub fn FindCommand(CALLNAME: &str) -> Option<&'static Command> {

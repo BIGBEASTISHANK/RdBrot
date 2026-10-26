@@ -14,8 +14,8 @@ use serenity::model::Timestamp;
 use serenity::prelude::*;
 
 use rdbrot::{
-    Command, FindCommand, GetCommands, GetSettings, InitCommands, InitSettings, LogCommand,
-    LogError, LogInfo, MakeEmbed, PrintCliHelp, PrintCliVersion, SettingsError,
+    Command, FindCommand, GetCommands, GetSettings, InitCommands, InitSettings, InitUptime,
+    LogCommand, LogError, LogInfo, MakeEmbed, PrintCliHelp, PrintCliVersion, SettingsError,
 };
 
 struct BotHandler;
@@ -127,6 +127,8 @@ async fn BuildClient() -> Result<Client, serenity::Error> {
 
 #[tokio::main]
 async fn main() {
+    InitUptime();
+
     if let Err(ERR) = InitSettings() {
         if ERR == SettingsError::HelpRequested {
             PrintCliHelp();

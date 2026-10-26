@@ -71,6 +71,7 @@ DISCORD_TOKEN="your-bot-token" cargo run
 | --- | --- | --- |
 | `Avatar` | `/avatar [user]` | Shows your avatar or another user's avatar |
 | `Ping` | `/ping` | Measures and displays the REST API round-trip latency to Discord |
+| `Uptime` | `/uptime` | Shows how long the bot has been online |
 
 ## Adding a New Command
 
