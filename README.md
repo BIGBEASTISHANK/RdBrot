@@ -75,6 +75,7 @@ DISCORD_TOKEN="your-bot-token" cargo run
 | `Ping` | `/ping` | Measures and displays the REST API round-trip latency to Discord |
 | `Server Icon` | `/servericon` | Shows the current server's icon |
 | `Uptime` | `/uptime` | Shows how long the bot has been online |
+| `Whois` | `/whois [user]` | Shows detailed information about a user |
 
 ## Adding a New Command
 

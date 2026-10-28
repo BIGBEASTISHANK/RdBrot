@@ -13,4 +13,5 @@ RegisterCommands!(
     avatar,
     uptime,
     servericon,
+    whois,
 );
