@@ -1,9 +1,11 @@
 [package]
 name = "rdbrot"
-version = "1.5.18+8"
+version = "1.5.19+8"
 edition = "2024"
 
 [dependencies]
 colorized = "1.0.0"
+reqwest = { version = "0.12", features = ["json"] }
+serde_json = "1"
 serenity = "0.12"
 tokio = { version = "1", features = ["macros", "rt-multi-thread"] }

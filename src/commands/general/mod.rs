@@ -11,4 +11,5 @@ macro_rules! RegisterCommands {
 RegisterCommands!(
     confess,
     suggest,
+    wiki,
 );
