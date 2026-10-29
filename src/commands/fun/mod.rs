@@ -14,4 +14,5 @@ RegisterCommands!(
     binary,
     pp,
     dice,
+    howgay,
 );
