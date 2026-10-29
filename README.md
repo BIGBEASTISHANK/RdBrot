@@ -54,6 +54,7 @@ DISCORD_TOKEN="your-bot-token" cargo run
 | `Binary` | `/binary <text>` | Converts text into binary code |
 | `Dice` | `/dice` | Rolls two 6-sided dice |
 | `HowGay` | `/howgay [user]` | Calculates how gay a user is |
+| `Joke` | `/joke` | Tells a random joke |
 | `PP` | `/pp [user]` | Measures a user's pp size |
 | `Rock Paper Scissors` | `/rps <choice>` | Play Rock Paper Scissors against the bot |
 

@@ -15,4 +15,5 @@ RegisterCommands!(
     pp,
     dice,
     howgay,
+    joke,
 );
