@@ -53,6 +53,7 @@ DISCORD_TOKEN="your-bot-token" cargo run
 | `8Ball` | `/8ball <question>` | Ask the magic 8-ball a question |
 | `Binary` | `/binary <text>` | Converts text into binary code |
 | `Dice` | `/dice` | Rolls two 6-sided dice |
+| `Fact` | `/fact` | Shares a random fun fact |
 | `HowGay` | `/howgay [user]` | Calculates how gay a user is |
 | `Joke` | `/joke` | Tells a random joke |
 | `PP` | `/pp [user]` | Measures a user's pp size |
