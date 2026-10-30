@@ -18,4 +18,5 @@ RegisterCommands!(
     joke,
     fact,
     truth,
+    dare,
 );
