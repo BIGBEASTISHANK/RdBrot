@@ -58,6 +58,7 @@ DISCORD_TOKEN="your-bot-token" cargo run
 | `Joke` | `/joke` | Tells a random joke |
 | `PP` | `/pp [user]` | Measures a user's pp size |
 | `Rock Paper Scissors` | `/rps <choice>` | Play Rock Paper Scissors against the bot |
+| `Truth` | `/truth` | Gives a random Truth question |
 
 ### Moderation
 

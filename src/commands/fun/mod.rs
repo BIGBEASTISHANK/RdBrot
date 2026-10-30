@@ -17,4 +17,5 @@ RegisterCommands!(
     howgay,
     joke,
     fact,
+    truth,
 );
