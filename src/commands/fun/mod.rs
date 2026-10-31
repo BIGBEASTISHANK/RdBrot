@@ -20,4 +20,5 @@ RegisterCommands!(
     truth,
     dare,
     coinflip,
+    ascii,
 );

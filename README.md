@@ -51,6 +51,7 @@ DISCORD_TOKEN="your-bot-token" cargo run
 | Command | Slash | Description |
 | --- | --- | --- |
 | `8Ball` | `/8ball <question>` | Ask the magic 8-ball a question |
+| `ASCII` | `/ascii <text>` | Converts short text into ASCII block art |
 | `Binary` | `/binary <text>` | Converts text into binary code |
 | `Coinflip` | `/coinflip` | Flips a coin and returns Heads or Tails |
 | `Dare` | `/dare` | Gives a random Dare challenge |
