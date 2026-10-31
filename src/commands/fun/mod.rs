@@ -19,4 +19,5 @@ RegisterCommands!(
     fact,
     truth,
     dare,
+    coinflip,
 );
