@@ -14,4 +14,5 @@ RegisterCommands!(
     uptime,
     servericon,
     whois,
+    membercount,
 );
