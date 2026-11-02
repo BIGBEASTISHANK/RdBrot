@@ -12,4 +12,5 @@ RegisterCommands!(
     confess,
     suggest,
     wiki,
+    weather,
 );
