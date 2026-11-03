@@ -1,15 +1,12 @@
 use serenity::builder::{
-    CreateCommand, CreateCommandOption, CreateEmbed, CreateEmbedAuthor, CreateEmbedFooter,
-    CreateInteractionResponse, CreateInteractionResponseMessage,
+    CreateCommand, CreateCommandOption, CreateEmbed, CreateInteractionResponse,
+    CreateInteractionResponseMessage,
 };
 use serenity::model::application::{CommandInteraction, CommandOptionType};
 use serenity::model::permissions::Permissions;
-use serenity::model::Timestamp;
 use serenity::prelude::Context;
 
 use rdbrot::{Command, CommandFuture, LogError, MakeEmbed, THEME_COLOR};
-
-const EMBED_DIVIDER: &str = "────────────────────────────";
 
 pub fn init() -> Command {
     Command {
@@ -234,10 +231,8 @@ fn RunSlash<'a>(CTX: &'a Context, INTERACTION: &'a CommandInteraction) -> Comman
 
         let RESULT = match Evaluate(EXPR) {
             Ok(VAL) => FormatNumber(VAL),
-            Err(MSG) => {
-                let EMBED = MakeEmbed(format!("Invalid expression: {MSG}"))
-                    .color(0xDC143C)
-                    .timestamp(Timestamp::now());
+            Err(_) => {
+                let EMBED = MakeEmbed("Please provide a **valid** question");
                 let RESPONSE = CreateInteractionResponse::Message(
                     CreateInteractionResponseMessage::new()
                         .embed(EMBED)
@@ -252,19 +247,9 @@ fn RunSlash<'a>(CTX: &'a Context, INTERACTION: &'a CommandInteraction) -> Comman
 
         let EMBED = CreateEmbed::new()
             .color(THEME_COLOR)
-            .author(
-                CreateEmbedAuthor::new(&INTERACTION.user.name)
-                    .icon_url(INTERACTION.user.face()),
-            )
             .title("Calculator")
-            .description(EMBED_DIVIDER)
-            .field("❯ Expression", format!("`{EXPR}`"), false)
-            .field("❯ Result", format!("`{RESULT}`"), false)
-            .footer(CreateEmbedFooter::new(format!(
-                "Requested by {}",
-                INTERACTION.user.name
-            )))
-            .timestamp(Timestamp::now());
+            .field("Question", format!("```css\n{EXPR}```"), false)
+            .field("Answer", format!("```css\n{RESULT}```"), false);
 
         let RESPONSE = CreateInteractionResponse::Message(
             CreateInteractionResponseMessage::new().embed(EMBED),
