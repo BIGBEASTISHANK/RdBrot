@@ -61,6 +61,7 @@ DISCORD_TOKEN="your-bot-token" cargo run
 | `HowGay` | `/howgay [user]` | Calculates how gay a user is |
 | `Joke` | `/joke` | Tells a random joke |
 | `PP` | `/pp [user]` | Measures a user's pp size |
+| `Reverse` | `/reverse <text>` | Reverses the given text |
 | `Rock Paper Scissors` | `/rps <choice>` | Play Rock Paper Scissors against the bot |
 | `Truth` | `/truth` | Gives a random Truth question |
 

@@ -21,4 +21,5 @@ RegisterCommands!(
     dare,
     coinflip,
     ascii,
+    reverse,
 );
