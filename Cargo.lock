@@ -1243,7 +1243,7 @@ dependencies = [
 
 [[package]]
 name = "rdbrot"
-version = "1.5.31+9"
+version = "1.5.32+9"
 dependencies = [
  "colorized",
  "reqwest",

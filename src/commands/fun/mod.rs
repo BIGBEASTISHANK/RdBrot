@@ -22,4 +22,5 @@ RegisterCommands!(
     coinflip,
     ascii,
     reverse,
+    choose,
 );
