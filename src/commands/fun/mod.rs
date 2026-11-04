@@ -23,4 +23,5 @@ RegisterCommands!(
     ascii,
     reverse,
     choose,
+    roll,
 );

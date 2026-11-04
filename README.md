@@ -64,6 +64,7 @@ DISCORD_TOKEN="your-bot-token" cargo run
 | `PP` | `/pp [user]` | Measures a user's pp size |
 | `Reverse` | `/reverse <text>` | Reverses the given text |
 | `Rock Paper Scissors` | `/rps <choice>` | Play Rock Paper Scissors against the bot |
+| `Roll` | `/roll [sides]` | Rolls a random number between 1 and the given max (default 100) |
 | `Truth` | `/truth` | Gives a random Truth question |
 
 ### Moderation
