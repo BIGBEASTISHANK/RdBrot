@@ -58,6 +58,7 @@ DISCORD_TOKEN="your-bot-token" cargo run
 | `Coinflip` | `/coinflip` | Flips a coin and returns Heads or Tails |
 | `Dare` | `/dare` | Gives a random Dare challenge |
 | `Dice` | `/dice` | Rolls two 6-sided dice |
+| `Emojify` | `/emojify <text>` | Converts text into Discord regional indicator emojis |
 | `Fact` | `/fact` | Shares a random fun fact |
 | `HowGay` | `/howgay [user]` | Calculates how gay a user is |
 | `Joke` | `/joke` | Tells a random joke |

@@ -24,4 +24,5 @@ RegisterCommands!(
     reverse,
     choose,
     roll,
+    emojify,
 );
