@@ -65,6 +65,7 @@ DISCORD_TOKEN="your-bot-token" cargo run
 | `Hug` | `/hug <user>` | Sends a warm hug to another user |
 | `Joke` | `/joke` | Tells a random joke |
 | `PP` | `/pp [user]` | Measures a user's pp size |
+| `Rate` | `/rate <thing>` | Rates anything out of 100% |
 | `Reverse` | `/reverse <text>` | Reverses the given text |
 | `Rock Paper Scissors` | `/rps <choice>` | Play Rock Paper Scissors against the bot |
 | `Roll` | `/roll [sides]` | Rolls a random number between 1 and the given max (default 100) |

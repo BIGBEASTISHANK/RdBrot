@@ -27,4 +27,5 @@ RegisterCommands!(
     emojify,
     hug,
     clap,
+    rate,
 );
