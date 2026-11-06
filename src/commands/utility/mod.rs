@@ -16,4 +16,5 @@ RegisterCommands!(
     whois,
     membercount,
     calc,
+    serverinfo,
 );

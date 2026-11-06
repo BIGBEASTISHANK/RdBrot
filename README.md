@@ -91,6 +91,7 @@ DISCORD_TOKEN="your-bot-token" cargo run
 | `Member Count` | `/membercount` | Shows the server's total and online member counts |
 | `Ping` | `/ping` | Measures and displays the REST API round-trip latency to Discord |
 | `Server Icon` | `/servericon` | Shows the current server's icon |
+| `Server Info` | `/serverinfo` | Shows detailed information about the current server |
 | `Uptime` | `/uptime` | Shows how long the bot has been online |
 | `Whois` | `/whois [user]` | Shows detailed information about a user |
 
