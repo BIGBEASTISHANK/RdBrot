@@ -25,4 +25,5 @@ RegisterCommands!(
     choose,
     roll,
     emojify,
+    hug,
 );

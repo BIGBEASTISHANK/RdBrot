@@ -61,6 +61,7 @@ DISCORD_TOKEN="your-bot-token" cargo run
 | `Emojify` | `/emojify <text>` | Converts text into Discord regional indicator emojis |
 | `Fact` | `/fact` | Shares a random fun fact |
 | `HowGay` | `/howgay [user]` | Calculates how gay a user is |
+| `Hug` | `/hug <user>` | Sends a warm hug to another user |
 | `Joke` | `/joke` | Tells a random joke |
 | `PP` | `/pp [user]` | Measures a user's pp size |
 | `Reverse` | `/reverse <text>` | Reverses the given text |
