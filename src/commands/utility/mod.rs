@@ -18,4 +18,5 @@ RegisterCommands!(
     calc,
     serverinfo,
     channelinfo,
+    roleinfo,
 );
