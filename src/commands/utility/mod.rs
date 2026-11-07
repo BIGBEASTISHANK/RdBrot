@@ -17,4 +17,5 @@ RegisterCommands!(
     membercount,
     calc,
     serverinfo,
+    channelinfo,
 );

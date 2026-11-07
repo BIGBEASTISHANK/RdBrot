@@ -88,6 +88,7 @@ DISCORD_TOKEN="your-bot-token" cargo run
 | --- | --- | --- |
 | `Avatar` | `/avatar [user]` | Shows your avatar or another user's avatar |
 | `Calculator` | `/calc <expression>` | Evaluates a math expression (`+`, `-`, `*`, `/`, `%`, `^`, parentheses) |
+| `Channel Info` | `/channelinfo [channel]` | Shows information about the current or specified channel |
 | `Member Count` | `/membercount` | Shows the server's total and online member counts |
 | `Ping` | `/ping` | Measures and displays the REST API round-trip latency to Discord |
 | `Server Icon` | `/servericon` | Shows the current server's icon |
