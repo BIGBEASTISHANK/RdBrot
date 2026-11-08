@@ -14,5 +14,6 @@ RegisterSections!(
     general,
     fun,
     moderation,
+    music,
     utility,
 );

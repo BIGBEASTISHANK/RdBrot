@@ -12,6 +12,7 @@ use serenity::model::application::{CommandInteraction, Interaction};
 use serenity::model::gateway::Ready;
 use serenity::model::Timestamp;
 use serenity::prelude::*;
+use songbird::SerenityInit;
 
 use rdbrot::{
     Command, FindCommand, GetCommands, GetSettings, InitCommands, InitSettings, InitUptime,
@@ -116,7 +117,8 @@ async fn SendPermissionDenied(CTX: &Context, INTERACTION: &CommandInteraction, M
 async fn BuildClient() -> Result<Client, serenity::Error> {
     let SETTINGS = GetSettings();
     let mut clientBuilder = Client::builder(&SETTINGS.token, SETTINGS.intents)
-        .event_handler(BotHandler);
+        .event_handler(BotHandler)
+        .register_songbird();
 
     if let Some(APP_ID) = SETTINGS.application_id {
         clientBuilder = clientBuilder.application_id(APP_ID);

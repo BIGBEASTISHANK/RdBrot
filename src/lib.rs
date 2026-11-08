@@ -104,7 +104,7 @@ impl Settings {
         )?
         .map(UserId::new);
 
-        let INTENTS = GatewayIntents::GUILDS;
+        let INTENTS = GatewayIntents::GUILDS | GatewayIntents::GUILD_VOICE_STATES;
 
         Ok(Self {
             token: TOKEN,
