@@ -83,6 +83,12 @@ DISCORD_TOKEN="your-bot-token" cargo run
 | `Slowmode` | `/slowmode <seconds>` | Sets slowmode delay in seconds for the current channel (0 to disable) |
 | `Unban` | `/unban <user> [reason]` | Unbans a user from the server by their User ID |
 
+### Music
+
+| Command | Slash | Description |
+| --- | --- | --- |
+| `Join` | `/join` | Joins your current voice channel |
+
 ### Utility
 
 | Command | Slash | Description |

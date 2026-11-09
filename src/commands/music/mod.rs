@@ -100,4 +100,6 @@ macro_rules! RegisterCommands {
     };
 }
 
-RegisterCommands!();
+RegisterCommands!(
+    join,
+);
