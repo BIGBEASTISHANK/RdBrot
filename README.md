@@ -88,6 +88,7 @@ DISCORD_TOKEN="your-bot-token" cargo run
 | Command | Slash | Description |
 | --- | --- | --- |
 | `Join` | `/join` | Joins your current voice channel |
+| `Leave` | `/leave` | Leaves the voice channel and clears the queue |
 
 ### Utility
 
