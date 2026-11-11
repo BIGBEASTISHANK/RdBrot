@@ -104,4 +104,5 @@ RegisterCommands!(
     join,
     leave,
     play,
+    stop,
 );
