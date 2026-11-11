@@ -105,4 +105,5 @@ RegisterCommands!(
     leave,
     play,
     stop,
+    skip,
 );
