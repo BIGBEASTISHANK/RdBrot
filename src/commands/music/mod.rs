@@ -107,4 +107,5 @@ RegisterCommands!(
     stop,
     skip,
     pause,
+    resume,
 );
