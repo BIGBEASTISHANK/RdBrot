@@ -106,4 +106,5 @@ RegisterCommands!(
     play,
     stop,
     skip,
+    pause,
 );
