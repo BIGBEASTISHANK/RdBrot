@@ -95,6 +95,7 @@ DISCORD_TOKEN="your-bot-token" cargo run
 | `Resume` | `/resume` | Resumes the paused track |
 | `Skip` | `/skip` | Skips the currently playing track |
 | `Stop` | `/stop` | Stops playback and clears the music queue |
+| `Volume` | `/volume <percent>` | Sets the playback volume (0-200%) |
 
 ### Utility
 

@@ -109,4 +109,5 @@ RegisterCommands!(
     pause,
     resume,
     queue,
+    volume,
 );
