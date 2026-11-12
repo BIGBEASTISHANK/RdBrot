@@ -91,6 +91,7 @@ DISCORD_TOKEN="your-bot-token" cargo run
 | `Leave` | `/leave` | Leaves the voice channel and clears the queue |
 | `Pause` | `/pause` | Pauses the currently playing track |
 | `Play` | `/play <query>` | Plays or queues a song from a URL or search query |
+| `Queue` | `/queue` | Shows the currently playing track and upcoming queue |
 | `Resume` | `/resume` | Resumes the paused track |
 | `Skip` | `/skip` | Skips the currently playing track |
 | `Stop` | `/stop` | Stops playback and clears the music queue |
