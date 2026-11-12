@@ -110,4 +110,5 @@ RegisterCommands!(
     resume,
     queue,
     volume,
+    loop_cmd,
 );

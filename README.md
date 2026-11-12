@@ -89,6 +89,7 @@ DISCORD_TOKEN="your-bot-token" cargo run
 | --- | --- | --- |
 | `Join` | `/join` | Joins your current voice channel |
 | `Leave` | `/leave` | Leaves the voice channel and clears the queue |
+| `Loop` | `/loop` | Toggles looping for the currently playing track |
 | `Pause` | `/pause` | Pauses the currently playing track |
 | `Play` | `/play <query>` | Plays or queues a song from a URL or search query |
 | `Queue` | `/queue` | Shows the currently playing track and upcoming queue |
