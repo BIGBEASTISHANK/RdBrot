@@ -6,7 +6,6 @@ use serenity::model::application::CommandInteraction;
 use serenity::model::id::{ChannelId, GuildId, UserId};
 use serenity::model::Timestamp;
 use serenity::prelude::Context;
-use songbird::typemap::TypeMapKey;
 
 use rdbrot::{LogError, MakeEmbed, THEME_COLOR};
 
@@ -19,10 +18,6 @@ pub struct TrackMeta {
     pub url: Option<String>,
     pub duration: Option<Duration>,
     pub requester: String,
-}
-
-impl TypeMapKey for TrackMeta {
-    type Value = TrackMeta;
 }
 
 pub fn HttpClient() -> reqwest::Client {

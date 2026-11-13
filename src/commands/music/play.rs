@@ -1,3 +1,5 @@
+use std::sync::Arc;
+
 use serenity::builder::{
     CreateCommand, CreateCommandOption, CreateEmbed, CreateEmbedAuthor, CreateEmbedFooter,
 };
@@ -6,6 +8,7 @@ use serenity::model::permissions::Permissions;
 use serenity::model::Timestamp;
 use serenity::prelude::Context;
 use songbird::input::{Compose, YoutubeDl};
+use songbird::tracks::Track;
 
 use rdbrot::{Command, CommandFuture, LogError, THEME_COLOR};
 
@@ -107,22 +110,21 @@ fn RunSlash<'a>(CTX: &'a Context, INTERACTION: &'a CommandInteraction) -> Comman
         let DURATION = META.as_ref().and_then(|M| M.duration);
         let THUMBNAIL = META.as_ref().and_then(|M| M.thumbnail.clone());
 
-        let (QUEUE_POS, HANDLE) = {
-            let mut handler = HANDLER_LOCK.lock().await;
-            let HANDLE = handler.enqueue_input(src.into()).await;
-            let LEN = handler.queue().len();
-            (LEN, HANDLE)
-        };
-
-        {
-            let mut data = HANDLE.typemap().write().await;
-            data.insert::<TrackMeta>(TrackMeta {
+        let TRACK = Track::new_with_data(
+            src.into(),
+            Arc::new(TrackMeta {
                 title: TITLE.clone(),
                 url: SOURCE_URL.clone(),
                 duration: DURATION,
                 requester: INTERACTION.user.name.clone(),
-            });
-        }
+            }),
+        );
+
+        let QUEUE_POS = {
+            let mut handler = HANDLER_LOCK.lock().await;
+            let _ = handler.enqueue(TRACK).await;
+            handler.queue().len()
+        };
 
         let STATUS = if QUEUE_POS <= 1 {
             "Now Playing"

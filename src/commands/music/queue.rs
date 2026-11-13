@@ -54,28 +54,22 @@ fn RunSlash<'a>(CTX: &'a Context, INTERACTION: &'a CommandInteraction) -> Comman
 
         let mut lines = Vec::new();
         for (IDX, HANDLE) in TRACKS.iter().take(10).enumerate() {
-            let DATA = HANDLE.typemap().read().await;
-            if let Some(META) = DATA.get::<TrackMeta>() {
-                let DUR = FormatDuration(META.duration);
-                let TITLE_LINK = match META.url {
-                    Some(ref URL) => format!("[{}]({URL})", META.title),
-                    None => META.title.clone(),
-                };
-                if IDX == 0 {
-                    lines.push(format!(
-                        "**Now Playing:** {TITLE_LINK} (`{DUR}`) - *{}*",
-                        META.requester
-                    ));
-                } else {
-                    lines.push(format!(
-                        "`{IDX}.` {TITLE_LINK} (`{DUR}`) - *{}*",
-                        META.requester
-                    ));
-                }
-            } else if IDX == 0 {
-                lines.push(String::from("**Now Playing:** Unknown track"));
+            let META = HANDLE.data::<TrackMeta>();
+            let DUR = FormatDuration(META.duration);
+            let TITLE_LINK = match META.url {
+                Some(ref URL) => format!("[{}]({URL})", META.title),
+                None => META.title.clone(),
+            };
+            if IDX == 0 {
+                lines.push(format!(
+                    "**Now Playing:** {TITLE_LINK} (`{DUR}`) - *{}*",
+                    META.requester
+                ));
             } else {
-                lines.push(format!("`{IDX}.` Unknown track"));
+                lines.push(format!(
+                    "`{IDX}.` {TITLE_LINK} (`{DUR}`) - *{}*",
+                    META.requester
+                ));
             }
         }
 
