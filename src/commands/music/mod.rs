@@ -96,8 +96,6 @@ macro_rules! RegisterCommands {
 }
 
 RegisterCommands!(
-    join,
-    leave,
     play,
     stop,
     skip,
