@@ -104,4 +104,5 @@ RegisterCommands!(
     queue,
     volume,
     loop_cmd,
+    disconnect,
 );
