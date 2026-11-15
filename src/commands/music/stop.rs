@@ -9,7 +9,7 @@ use super::{MusicEmbed, ReplyEmbed, ReplyError};
 pub fn init() -> Command {
     Command {
         name: "Stop",
-        description: "Stops playback and clears the music queue",
+        description: "Stops playback, clears the queue, and leaves the voice channel",
         callname: "stop",
         category: "Music",
         permissions: Permissions::empty(),
@@ -45,10 +45,16 @@ fn RunSlash<'a>(CTX: &'a Context, INTERACTION: &'a CommandInteraction) -> Comman
             HANDLER.queue().stop();
         }
 
+        if let Err(ERR) = MANAGER.remove(GUILD_ID).await {
+            LogError("STOP", &format!("Failed to leave voice channel: {ERR:?}"));
+            ReplyError(CTX, INTERACTION, "STOP", "Stopped playback, but failed to leave the voice channel.").await;
+            return;
+        }
+
         let EMBED = MusicEmbed(
             CTX,
             "Playback Stopped",
-            String::from("Stopped playback and cleared the queue."),
+            String::from("Stopped playback, cleared the queue, and left the voice channel."),
         );
         ReplyEmbed(CTX, INTERACTION, "STOP", EMBED).await;
     })

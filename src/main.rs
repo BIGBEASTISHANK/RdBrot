@@ -24,20 +24,35 @@ struct BotHandler;
 #[async_trait]
 impl EventHandler for BotHandler {
     async fn interaction_create(&self, CTX: Context, INTERACTION: Interaction) {
-        if let Interaction::Command(CMD_INTERACTION) = INTERACTION {
-            if let Some(CMD) = FindCommand(&CMD_INTERACTION.data.name) {
-                if !CheckCommandPermissions(&CTX, &CMD_INTERACTION, CMD).await {
-                    return;
+        match INTERACTION {
+            Interaction::Command(CMD_INTERACTION) => {
+                if let Some(CMD) = FindCommand(&CMD_INTERACTION.data.name) {
+                    if !CheckCommandPermissions(&CTX, &CMD_INTERACTION, CMD).await {
+                        return;
+                    }
+                    LogCommand(
+                        "SLASH",
+                        &format!("/{}", CMD.callname),
+                        &CMD_INTERACTION.user.name,
+                        CMD_INTERACTION.user.id,
+                        CMD_INTERACTION.channel_id,
+                    );
+                    (CMD.slash_handler)(&CTX, &CMD_INTERACTION).await;
                 }
-                LogCommand(
-                    "SLASH",
-                    &format!("/{}", CMD.callname),
-                    &CMD_INTERACTION.user.name,
-                    CMD_INTERACTION.user.id,
-                    CMD_INTERACTION.channel_id,
-                );
-                (CMD.slash_handler)(&CTX, &CMD_INTERACTION).await;
             }
+            Interaction::Component(COMP_INTERACTION) => {
+                let CUSTOM_ID = COMP_INTERACTION.data.custom_id.as_str();
+                if let Some(PAGE_STR) = CUSTOM_ID
+                    .strip_prefix("queue_prev:")
+                    .or_else(|| CUSTOM_ID.strip_prefix("queue_next:"))
+                {
+                    if let Ok(PAGE) = PAGE_STR.parse::<usize>() {
+                        commands::music::queue::HandlePagination(&CTX, &COMP_INTERACTION, PAGE)
+                            .await;
+                    }
+                }
+            }
+            _ => {}
         }
     }
 

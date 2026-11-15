@@ -89,11 +89,11 @@ DISCORD_TOKEN="your-bot-token" cargo run
 | --- | --- | --- |
 | `Loop` | `/loop` | Toggles looping for the currently playing track |
 | `Pause` | `/pause` | Pauses the currently playing track |
-| `Play` | `/play <query>` | Plays or queues a song from a URL or search query |
+| `Play` | `/play <query>` | Plays or queues a song, YouTube URL, or Spotify track/playlist |
 | `Queue` | `/queue` | Shows the currently playing track and upcoming queue |
 | `Resume` | `/resume` | Resumes the paused track |
-| `Skip` | `/skip` | Skips the currently playing track |
-| `Stop` | `/stop` | Stops playback and clears the music queue |
+| `Skip` | `/skip [count]` | Skips the current track or a specified number of tracks |
+| `Stop` | `/stop` | Stops playback, clears the queue, and leaves the voice channel |
 | `Volume` | `/volume <percent>` | Sets the playback volume (0-200%) |
 
 ### Utility
