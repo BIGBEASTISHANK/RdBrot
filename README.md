@@ -83,6 +83,7 @@ DISCORD_TOKEN="your-bot-token" cargo run
 | `Nickname` | `/nickname <user> [name]` | Changes or resets a member's nickname in the server |
 | `Slowmode` | `/slowmode <seconds>` | Sets slowmode delay in seconds for the current channel (0 to disable) |
 | `Unban` | `/unban <user> [reason]` | Unbans a user from the server by their User ID |
+| `Unmute` | `/unmute <user>` | Removes timeout from a muted member |
 
 ### Music
 

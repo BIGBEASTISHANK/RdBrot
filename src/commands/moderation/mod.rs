@@ -16,4 +16,5 @@ RegisterCommands!(
     slowmode,
     nickname,
     mute,
+    unmute,
 );
