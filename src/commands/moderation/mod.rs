@@ -17,4 +17,5 @@ RegisterCommands!(
     nickname,
     mute,
     unmute,
+    lock,
 );
