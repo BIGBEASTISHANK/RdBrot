@@ -19,4 +19,5 @@ RegisterCommands!(
     unmute,
     lock,
     unlock,
+    say,
 );
