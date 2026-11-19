@@ -87,6 +87,7 @@ DISCORD_TOKEN="your-bot-token" cargo run
 | `Unban` | `/unban <user> [reason]` | Unbans a user from the server by their User ID |
 | `Unlock` | `/unlock [channel]` | Unlocks the current or specified channel for `@everyone` |
 | `Unmute` | `/unmute <user>` | Removes timeout from a muted member |
+| `Warn` | `/warn <user> <reason>` | Warns a member and sends them the warning in DM |
 
 ### Music
 

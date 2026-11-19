@@ -20,4 +20,5 @@ RegisterCommands!(
     lock,
     unlock,
     say,
+    warn,
 );
