@@ -83,6 +83,7 @@ DISCORD_TOKEN="your-bot-token" cargo run
 | `Mute` | `/mute <user> <minutes> [reason]` | Times out a member for a given number of minutes |
 | `Nickname` | `/nickname <user> [name]` | Changes or resets a member's nickname in the server |
 | `Role Add` | `/roleadd <user> <role>` | Adds a role to a member |
+| `Role Remove` | `/roledel <user> <role>` | Removes a role from a member |
 | `Say` | `/say <message> [channel]` | Makes the bot send a message in the current or specified channel |
 | `Slowmode` | `/slowmode <seconds>` | Sets slowmode delay in seconds for the current channel (0 to disable) |
 | `Unban` | `/unban <user> [reason]` | Unbans a user from the server by their User ID |
