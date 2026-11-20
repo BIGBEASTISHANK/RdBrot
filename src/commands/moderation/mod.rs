@@ -21,4 +21,5 @@ RegisterCommands!(
     unlock,
     say,
     warn,
+    roleadd,
 );
