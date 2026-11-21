@@ -23,4 +23,5 @@ RegisterCommands!(
     warn,
     roleadd,
     roledel,
+    deafen,
 );

@@ -78,6 +78,7 @@ DISCORD_TOKEN="your-bot-token" cargo run
 | --- | --- | --- |
 | `Ban` | `/ban <user> [reason]` | Bans a user from the server and sends them the reason in DM |
 | `Clear` | `/clear <amount>` | Bulk deletes between 1 and 100 recent messages in this channel |
+| `Deafen` | `/deafen <user>` | Server-deafens a member in voice |
 | `Kick` | `/kick <user> [reason]` | Kicks a user from the server and sends them the reason in DM |
 | `Lock` | `/lock [channel]` | Locks the current or specified channel for `@everyone` |
 | `Mute` | `/mute <user> <minutes> [reason]` | Times out a member for a given number of minutes |
