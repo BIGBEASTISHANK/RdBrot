@@ -88,6 +88,7 @@ DISCORD_TOKEN="your-bot-token" cargo run
 | `Say` | `/say <message> [channel]` | Makes the bot send a message in the current or specified channel |
 | `Slowmode` | `/slowmode <seconds>` | Sets slowmode delay in seconds for the current channel (0 to disable) |
 | `Unban` | `/unban <user> [reason]` | Unbans a user from the server by their User ID |
+| `Undeafen` | `/undeafen <user>` | Removes server deafen from a member in voice |
 | `Unlock` | `/unlock [channel]` | Unlocks the current or specified channel for `@everyone` |
 | `Unmute` | `/unmute <user>` | Removes timeout from a muted member |
 | `Warn` | `/warn <user> <reason>` | Warns a member and sends them the warning in DM |
