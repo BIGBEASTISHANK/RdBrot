@@ -91,6 +91,7 @@ DISCORD_TOKEN="your-bot-token" cargo run
 | `Undeafen` | `/undeafen <user>` | Removes server deafen from a member in voice |
 | `Unlock` | `/unlock [channel]` | Unlocks the current or specified channel for `@everyone` |
 | `Unmute` | `/unmute <user>` | Removes timeout from a muted member |
+| `Voice Kick` | `/voicekick <user>` | Disconnects a member from their current voice channel |
 | `Warn` | `/warn <user> <reason>` | Warns a member and sends them the warning in DM |
 
 ### Music

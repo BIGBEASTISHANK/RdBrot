@@ -25,4 +25,5 @@ RegisterCommands!(
     roledel,
     deafen,
     undeafen,
+    voicekick,
 );
