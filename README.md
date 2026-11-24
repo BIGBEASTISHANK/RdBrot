@@ -81,6 +81,7 @@ DISCORD_TOKEN="your-bot-token" cargo run
 | `Deafen` | `/deafen <user>` | Server-deafens a member in voice |
 | `Kick` | `/kick <user> [reason]` | Kicks a user from the server and sends them the reason in DM |
 | `Lock` | `/lock [channel]` | Locks the current or specified channel for `@everyone` |
+| `Move VC` | `/movevc <user> <channel>` | Moves a member to another voice channel |
 | `Mute` | `/mute <user> <minutes> [reason]` | Times out a member for a given number of minutes |
 | `Nickname` | `/nickname <user> [name]` | Changes or resets a member's nickname in the server |
 | `Role Add` | `/roleadd <user> <role>` | Adds a role to a member |

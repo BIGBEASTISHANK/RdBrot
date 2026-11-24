@@ -26,4 +26,5 @@ RegisterCommands!(
     deafen,
     undeafen,
     voicekick,
+    movevc,
 );
