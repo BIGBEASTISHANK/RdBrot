@@ -19,4 +19,5 @@ RegisterCommands!(
     serverinfo,
     channelinfo,
     roleinfo,
+    embed,
 );
