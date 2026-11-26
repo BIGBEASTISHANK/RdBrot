@@ -20,4 +20,5 @@ RegisterCommands!(
     channelinfo,
     roleinfo,
     embed,
+    invitebot,
 );
