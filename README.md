@@ -114,6 +114,7 @@ DISCORD_TOKEN="your-bot-token" cargo run
 | Command | Slash | Description |
 | --- | --- | --- |
 | `Avatar` | `/avatar [user]` | Shows your avatar or another user's avatar |
+| `Bug Report` | `/bugreport <bug>` | Submits a bug report to the bot owner |
 | `Calculator` | `/calc <expression>` | Evaluates a math expression (`+`, `-`, `*`, `/`, `%`, `^`, parentheses) |
 | `Channel Info` | `/channelinfo [channel]` | Shows information about the current or specified channel |
 | `Embed` | `/embed <title> <description> [color]` | Creates and posts a custom embed in the current channel |

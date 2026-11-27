@@ -21,4 +21,5 @@ RegisterCommands!(
     roleinfo,
     embed,
     invitebot,
+    bugreport,
 );
