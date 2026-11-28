@@ -22,4 +22,5 @@ RegisterCommands!(
     embed,
     invitebot,
     bugreport,
+    emojilist,
 );

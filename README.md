@@ -118,6 +118,7 @@ DISCORD_TOKEN="your-bot-token" cargo run
 | `Calculator` | `/calc <expression>` | Evaluates a math expression (`+`, `-`, `*`, `/`, `%`, `^`, parentheses) |
 | `Channel Info` | `/channelinfo [channel]` | Shows information about the current or specified channel |
 | `Embed` | `/embed <title> <description> [color]` | Creates and posts a custom embed in the current channel |
+| `Emoji List` | `/emojilist` | Lists custom emojis in the current server |
 | `Invite Bot` | `/invitebot` | Generates the bot invite link |
 | `Member Count` | `/membercount` | Shows the server's total and online member counts |
 | `Ping` | `/ping` | Measures and displays the REST API round-trip latency to Discord |
