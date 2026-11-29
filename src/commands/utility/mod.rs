@@ -23,4 +23,5 @@ RegisterCommands!(
     invitebot,
     bugreport,
     emojilist,
+    urban,
 );

@@ -126,6 +126,7 @@ DISCORD_TOKEN="your-bot-token" cargo run
 | `Server Icon` | `/servericon` | Shows the current server's icon |
 | `Server Info` | `/serverinfo` | Shows detailed information about the current server |
 | `Uptime` | `/uptime` | Shows how long the bot has been online |
+| `Urban` | `/urban <term>` | Looks up a term on Urban Dictionary |
 | `Whois` | `/whois [user]` | Shows detailed information about a user |
 
 ## Adding a New Command
