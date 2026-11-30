@@ -45,6 +45,7 @@ DISCORD_TOKEN="your-bot-token" cargo run
 | `Confess` | `/confess <message>` | Posts an anonymous confession in the current channel |
 | `Help` | `/help [command]` | Lists all registered commands or shows details for a specific command |
 | `Suggest` | `/suggest <suggestion>` | Posts a suggestion in the `#suggestions` channel with voting reactions |
+| `Translate` | `/translate <to> <text> [from]` | Translates text into another language |
 | `Weather` | `/weather <location>` | Shows current weather for a city or location |
 | `Wiki` | `/wiki <query>` | Searches Wikipedia for a topic summary |
 

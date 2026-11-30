@@ -13,4 +13,5 @@ RegisterCommands!(
     suggest,
     wiki,
     weather,
+    translate,
 );
