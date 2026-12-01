@@ -28,4 +28,5 @@ RegisterCommands!(
     hug,
     clap,
     rate,
+    meme,
 );

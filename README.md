@@ -66,6 +66,7 @@ DISCORD_TOKEN="your-bot-token" cargo run
 | `HowGay` | `/howgay [user]` | Calculates how gay a user is |
 | `Hug` | `/hug <user>` | Sends a warm hug to another user |
 | `Joke` | `/joke` | Tells a random joke |
+| `Meme` | `/meme` | Fetches a random meme from Reddit |
 | `PP` | `/pp [user]` | Measures a user's pp size |
 | `Rate` | `/rate <thing>` | Rates anything out of 100% |
 | `Reverse` | `/reverse <text>` | Reverses the given text |
