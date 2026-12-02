@@ -29,4 +29,5 @@ RegisterCommands!(
     clap,
     rate,
     meme,
+    pokemon,
 );

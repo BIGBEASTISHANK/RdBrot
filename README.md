@@ -67,6 +67,7 @@ DISCORD_TOKEN="your-bot-token" cargo run
 | `Hug` | `/hug <user>` | Sends a warm hug to another user |
 | `Joke` | `/joke` | Tells a random joke |
 | `Meme` | `/meme` | Fetches a random meme from Reddit |
+| `Pokemon` | `/pokemon <name>` | Shows stats and sprite for a Pokemon |
 | `PP` | `/pp [user]` | Measures a user's pp size |
 | `Rate` | `/rate <thing>` | Rates anything out of 100% |
 | `Reverse` | `/reverse <text>` | Reverses the given text |
