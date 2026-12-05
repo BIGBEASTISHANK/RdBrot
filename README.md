@@ -105,6 +105,7 @@ DISCORD_TOKEN="your-bot-token" cargo run
 | --- | --- | --- |
 | `Disconnect` | `/disconnect` | Disconnects the bot from the voice channel |
 | `Loop` | `/loop` | Toggles looping for the currently playing track |
+| `Now Playing` | `/nowplaying` | Shows the currently playing track and its playback status |
 | `Pause` | `/pause` | Pauses the currently playing track |
 | `Play` | `/play <query>` | Plays or queues a song, YouTube URL, or Spotify track/playlist |
 | `Queue` | `/queue` | Shows the currently playing track and upcoming queue |

@@ -105,4 +105,5 @@ RegisterCommands!(
     volume,
     loop_cmd,
     disconnect,
+    nowplaying,
 );
