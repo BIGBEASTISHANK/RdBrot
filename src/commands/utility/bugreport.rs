@@ -60,10 +60,13 @@ fn RunSlash<'a>(CTX: &'a Context, INTERACTION: &'a CommandInteraction) -> Comman
             return;
         };
 
-        let SERVER_STR = INTERACTION
-            .guild_id
-            .map(|G| G.to_string())
-            .unwrap_or_else(|| String::from("DM"));
+        let SERVER_STR = match INTERACTION.guild_id {
+            Some(GUILD_ID) => match GUILD_ID.to_partial_guild(&CTX.http).await {
+                Ok(G) => format!("{} ({GUILD_ID})", G.name),
+                Err(_) => GUILD_ID.to_string(),
+            },
+            None => String::from("DM"),
+        };
 
         let REPORT_EMBED = CreateEmbed::new()
             .color(THEME_COLOR)
@@ -73,13 +76,23 @@ fn RunSlash<'a>(CTX: &'a Context, INTERACTION: &'a CommandInteraction) -> Comman
             )
             .title("Bug Report")
             .description(format!("{EMBED_DIVIDER}\n{BUG_TEXT}"))
-            .field("❯ Reporter", format!("{} ({})", INTERACTION.user.name, INTERACTION.user.id), true)
-            .field("❯ Server ID", SERVER_STR, true)
+            .thumbnail(INTERACTION.user.face())
+            .field("❯ Reporter", format!("<@{}>", INTERACTION.user.id), true)
+            .field("❯ Server", SERVER_STR, true)
             .footer(CreateEmbedFooter::new("RdBrot Bug Tracker"))
             .timestamp(Timestamp::now());
 
+        let SETTINGS = GetSettings();
+        let mut sentToChannel = false;
+        if let Some(CHANNEL_ID) = SETTINGS.bug_report_channel_id {
+            sentToChannel = CHANNEL_ID
+                .send_message(&CTX.http, CreateMessage::new().embed(REPORT_EMBED.clone()))
+                .await
+                .is_ok();
+        }
+
         let mut sentToOwner = false;
-        if let Some(OWNER_ID) = GetSettings().owner_id {
+        if let Some(OWNER_ID) = SETTINGS.owner_id {
             if let Ok(OWNER) = OWNER_ID.to_user(&CTX.http).await {
                 sentToOwner = OWNER
                     .direct_message(&CTX.http, CreateMessage::new().embed(REPORT_EMBED.clone()))
@@ -93,8 +106,8 @@ fn RunSlash<'a>(CTX: &'a Context, INTERACTION: &'a CommandInteraction) -> Comman
             &format!("{} ({}): {BUG_TEXT}", INTERACTION.user.name, INTERACTION.user.id),
         );
 
-        let CONFIRM_MSG = if sentToOwner {
-            "Thank you! Your bug report has been sent to the bot owner."
+        let CONFIRM_MSG = if sentToChannel || sentToOwner {
+            "Thank you! Your bug report has been submitted."
         } else {
             "Thank you! Your bug report has been logged."
         };

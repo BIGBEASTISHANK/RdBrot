@@ -73,6 +73,7 @@ struct CliArgs {
     token: Option<String>,
     application_id: Option<String>,
     owner_id: Option<String>,
+    bug_report_channel_id: Option<String>,
 }
 
 #[derive(Debug, Clone)]
@@ -80,6 +81,7 @@ pub struct Settings {
     pub token: String,
     pub application_id: Option<ApplicationId>,
     pub owner_id: Option<UserId>,
+    pub bug_report_channel_id: Option<ChannelId>,
     pub intents: GatewayIntents,
 }
 
@@ -104,12 +106,20 @@ impl Settings {
         )?
         .map(UserId::new);
 
+        let BUG_REPORT_CHANNEL_ID = ParseOptionalU64(
+            CLI.bug_report_channel_id
+                .or_else(|| env::var("BUG_REPORT_CHANNEL_ID").ok()),
+            "BUG_REPORT_CHANNEL_ID / --bug-report-channel",
+        )?
+        .map(ChannelId::new);
+
         let INTENTS = GatewayIntents::GUILDS | GatewayIntents::GUILD_VOICE_STATES;
 
         Ok(Self {
             token: TOKEN,
             application_id: APPLICATION_ID,
             owner_id: OWNER_ID,
+            bug_report_channel_id: BUG_REPORT_CHANNEL_ID,
             intents: INTENTS,
         })
     }
@@ -163,6 +173,16 @@ where
                 )));
             }
             cli.owner_id = Some(VALUE.to_owned());
+        } else if ARG == "--bug-report-channel" {
+            cli.bug_report_channel_id =
+                Some(ReadFlagValue(&mut iter, "--bug-report-channel")?);
+        } else if let Some(VALUE) = ARG.strip_prefix("--bug-report-channel=") {
+            if VALUE.trim().is_empty() {
+                return Err(SettingsError::InvalidArg(String::from(
+                    "--bug-report-channel requires a non-empty value",
+                )));
+            }
+            cli.bug_report_channel_id = Some(VALUE.to_owned());
         } else if ARG.starts_with('-') {
             return Err(SettingsError::InvalidArg(format!(
                 "unknown flag {ARG:?}; pass --help for usage"
@@ -205,11 +225,13 @@ OPTIONS:
         --token <TOKEN>            Discord bot token (overrides DISCORD_TOKEN)
         --application-id <ID>      Discord Application ID (overrides APPLICATION_ID)
         --owner-id <ID>            Bot owner User ID (overrides OWNER_ID)
+        --bug-report-channel <ID>  Channel ID for /bugreport (overrides BUG_REPORT_CHANNEL_ID)
 
 ENVIRONMENT VARIABLES:
     DISCORD_TOKEN                  Discord bot token
     APPLICATION_ID                 Discord Application ID
-    OWNER_ID                       Bot owner User ID"
+    OWNER_ID                       Bot owner User ID
+    BUG_REPORT_CHANNEL_ID          Channel ID for /bugreport"
     );
 }
 

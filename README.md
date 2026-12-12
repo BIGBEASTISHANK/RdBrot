@@ -10,7 +10,7 @@ A general-purpose Discord bot built in Rust using [Serenity](https://github.com/
 - **Themed Embeds:** Consistent `#00f2ff` embed styling via shared helpers in `src/lib.rs`.
 - **Colored Terminal Logs:** Command executions, bot readiness, slash command registration, and errors are logged to the terminal with color-coded tags and dividers.
 - **Music & Voice:** Play audio from URLs or search queries via Songbird + `yt-dlp` (`/play`, `/queue`, `/skip`, `/pause`, `/resume`, `/stop`, `/disconnect`, `/volume`, `/loop`).
-- **CLI & Env Configuration:** Configure every setting via CLI flags (`--token`, `--application-id`, `--owner-id`, `--help`, `--version`) or environment variables.
+- **CLI & Env Configuration:** Configure every setting via CLI flags (`--token`, `--application-id`, `--owner-id`, `--bug-report-channel`, `--help`, `--version`) or environment variables.
 
 Pass the token directly using the `--token` flag:
 
@@ -33,6 +33,7 @@ DISCORD_TOKEN="your-bot-token" cargo run
 | `--token <TOKEN>` | `DISCORD_TOKEN` | Yes* | Discord bot token (flag overrides env var) |
 | `--application-id <ID>` | `APPLICATION_ID` | No | Optional Discord Application ID (flag overrides env var) |
 | `--owner-id <ID>` | `OWNER_ID` | No | Optional bot owner User ID (flag overrides env var) |
+| `--bug-report-channel <ID>` | `BUG_REPORT_CHANNEL_ID` | No | Optional Channel ID for `/bugreport` (flag overrides env var) |
 
 *\*Either `--token` or `DISCORD_TOKEN` must be provided.*
 
