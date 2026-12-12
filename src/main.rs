@@ -114,6 +114,20 @@ async fn CheckCommandPermissions(
         return false;
     }
 
+    let BOT_HAS_PERM = INTERACTION
+        .app_permissions
+        .is_none_or(|P| P.contains(CMD.permissions));
+
+    if !BOT_HAS_PERM {
+        SendPermissionDenied(
+            CTX,
+            INTERACTION,
+            "I do not have the required permissions to run this command.",
+        )
+        .await;
+        return false;
+    }
+
     true
 }
 

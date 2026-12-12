@@ -304,6 +304,81 @@ pub fn CheckHierarchy(
     Ok(())
 }
 
+pub async fn VerifyMemberHierarchy(
+    CTX: &Context,
+    GUILD_ID: serenity::model::id::GuildId,
+    BOT_ID: UserId,
+    INVOKER_ID: UserId,
+    INVOKER_MEMBER: Option<&Member>,
+    TARGET_MEMBER: &Member,
+    ACTION: &str,
+) -> Result<(), String> {
+    let GUILD = GUILD_ID
+        .to_partial_guild(&CTX.http)
+        .await
+        .map_err(|_| String::from("Could not fetch server information."))?;
+
+    let BOT_MEMBER = GUILD_ID
+        .member(&CTX.http, BOT_ID)
+        .await
+        .map_err(|_| String::from("Could not verify my server permissions."))?;
+
+    CheckHierarchy(
+        &GUILD,
+        &BOT_MEMBER,
+        INVOKER_ID,
+        INVOKER_MEMBER,
+        TARGET_MEMBER,
+        ACTION,
+    )
+}
+
+pub async fn VerifyRoleHierarchy(
+    CTX: &Context,
+    GUILD_ID: serenity::model::id::GuildId,
+    BOT_ID: UserId,
+    INVOKER_ID: UserId,
+    INVOKER_MEMBER: Option<&Member>,
+    ROLE_ID: RoleId,
+    ACTION: &str,
+) -> Result<(), String> {
+    let GUILD = GUILD_ID
+        .to_partial_guild(&CTX.http)
+        .await
+        .map_err(|_| String::from("Could not fetch server information."))?;
+
+    let BOT_MEMBER = GUILD_ID
+        .member(&CTX.http, BOT_ID)
+        .await
+        .map_err(|_| String::from("Could not verify my server permissions."))?;
+
+    let TARGET_ROLE_POS = GUILD
+        .roles
+        .get(&ROLE_ID)
+        .map(|R| R.position as i32)
+        .unwrap_or(-1);
+
+    let BOT_POS = HighestRolePos(&BOT_MEMBER, &GUILD.roles);
+    if TARGET_ROLE_POS >= BOT_POS {
+        return Err(format!(
+            "I cannot {ACTION} a role that is higher than or equal to my highest role."
+        ));
+    }
+
+    if INVOKER_ID != GUILD.owner_id {
+        if let Some(MOD_MEMBER) = INVOKER_MEMBER {
+            let MOD_POS = HighestRolePos(MOD_MEMBER, &GUILD.roles);
+            if TARGET_ROLE_POS >= MOD_POS {
+                return Err(format!(
+                    "You cannot {ACTION} a role that is higher than or equal to your highest role."
+                ));
+            }
+        }
+    }
+
+    Ok(())
+}
+
 pub fn LogDivider() {
     println!("{}", LOG_DIVIDER.color(Colors::BrightBlackFg));
 }

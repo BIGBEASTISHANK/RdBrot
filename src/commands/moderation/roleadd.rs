@@ -7,7 +7,10 @@ use serenity::model::permissions::Permissions;
 use serenity::model::Timestamp;
 use serenity::prelude::Context;
 
-use rdbrot::{Command, CommandFuture, LogError, MakeEmbed, THEME_COLOR};
+use rdbrot::{
+    Command, CommandFuture, LogError, MakeEmbed, THEME_COLOR, VerifyMemberHierarchy,
+    VerifyRoleHierarchy,
+};
 
 const EMBED_DIVIDER: &str = "────────────────────────────";
 
@@ -86,6 +89,41 @@ fn RunSlash<'a>(CTX: &'a Context, INTERACTION: &'a CommandInteraction) -> Comman
             }
         };
 
+        let (BOT_NAME, BOT_AVATAR, BOT_ID) = {
+            let BOT = CTX.cache.current_user();
+            (BOT.name.clone(), BOT.face(), BOT.id)
+        };
+
+        if let Err(MSG) = VerifyMemberHierarchy(
+            CTX,
+            GUILD_ID,
+            BOT_ID,
+            INTERACTION.user.id,
+            INTERACTION.member.as_deref(),
+            &TARGET_MEMBER,
+            "manage roles for",
+        )
+        .await
+        {
+            ReplyError(CTX, INTERACTION, &MSG).await;
+            return;
+        }
+
+        if let Err(MSG) = VerifyRoleHierarchy(
+            CTX,
+            GUILD_ID,
+            BOT_ID,
+            INTERACTION.user.id,
+            INTERACTION.member.as_deref(),
+            ROLE_ID,
+            "assign",
+        )
+        .await
+        {
+            ReplyError(CTX, INTERACTION, &MSG).await;
+            return;
+        }
+
         if let Err(ERR) = TARGET_MEMBER.add_role(&CTX.http, ROLE_ID).await {
             LogError("ROLEADD", &format!("Failed to add role {ROLE_ID}: {ERR:?}"));
             ReplyError(
@@ -96,11 +134,6 @@ fn RunSlash<'a>(CTX: &'a Context, INTERACTION: &'a CommandInteraction) -> Comman
             .await;
             return;
         }
-
-        let (BOT_NAME, BOT_AVATAR) = {
-            let BOT = CTX.cache.current_user();
-            (BOT.name.clone(), BOT.face())
-        };
 
         let EMBED = CreateEmbed::new()
             .color(THEME_COLOR)
