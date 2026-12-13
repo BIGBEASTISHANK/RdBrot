@@ -30,5 +30,4 @@ RegisterCommands!(
     rate,
     meme,
     pokemon,
-    minecraft,
 );
