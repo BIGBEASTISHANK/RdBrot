@@ -9,7 +9,7 @@ A general-purpose Discord bot built in Rust using [Serenity](https://github.com/
 - **Auto-Generated Help:** Built-in `/help [command]` dynamically reads all registered commands, their descriptions, and usage.
 - **Themed Embeds:** Consistent `#00f2ff` embed styling via shared helpers in `src/lib.rs`.
 - **Colored Terminal Logs:** Command executions, bot readiness, slash command registration, and errors are logged to the terminal with color-coded tags and dividers.
-- **Music & Voice:** Play audio from URLs or search queries via Songbird + `yt-dlp` (`/play`, `/queue`, `/skip`, `/pause`, `/resume`, `/stop`, `/disconnect`, `/volume`, `/loop`).
+- **Music & Voice:** Play audio from URLs or search queries via Songbird + `yt-dlp` (`/play`, `/queue`, `/skip`, `/shuffle`, `/pause`, `/resume`, `/stop`, `/disconnect`, `/volume`, `/loop`, `/nowplaying`).
 - **CLI & Env Configuration:** Configure every setting via CLI flags (`--token`, `--application-id`, `--owner-id`, `--bug-report-channel`, `--help`, `--version`) or environment variables.
 
 Pass the token directly using the `--token` flag:
@@ -110,6 +110,7 @@ DISCORD_TOKEN="your-bot-token" cargo run
 | `Play` | `/play <query>` | Plays or queues a song, YouTube URL, or Spotify track/playlist |
 | `Queue` | `/queue` | Shows the currently playing track and upcoming queue |
 | `Resume` | `/resume` | Resumes the paused track |
+| `Shuffle` | `/shuffle` | Shuffles the upcoming tracks in the music queue |
 | `Skip` | `/skip [count]` | Skips the current track or a specified number of tracks |
 | `Stop` | `/stop` | Stops playback, clears the queue, and leaves the voice channel |
 | `Volume` | `/volume <percent>` | Sets the playback volume (0-200%) |

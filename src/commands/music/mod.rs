@@ -106,4 +106,5 @@ RegisterCommands!(
     loop_cmd,
     disconnect,
     nowplaying,
+    shuffle,
 );
