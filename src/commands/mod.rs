@@ -16,4 +16,5 @@ RegisterSections!(
     moderation,
     music,
     utility,
+    owner,
 );

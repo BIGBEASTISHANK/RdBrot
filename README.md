@@ -135,6 +135,12 @@ DISCORD_TOKEN="your-bot-token" cargo run
 | `Urban` | `/urban <term>` | Looks up a term on Urban Dictionary |
 | `Whois` | `/whois [user]` | Shows detailed information about a user |
 
+### Owner
+
+| Command | Slash | Description |
+| --- | --- | --- |
+| `Bot Server List` | `/botserverlist` | Lists the servers the bot is currently in (owner only) |
+
 ## Adding a New Command
 
 1. Create `src/commands/<section>/<name>.rs` (for example, `src/commands/utility/example.rs`) with an `init() -> Command` function:
