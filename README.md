@@ -9,7 +9,7 @@ A general-purpose Discord bot built in Rust using [Serenity](https://github.com/
 - **Auto-Generated Help:** Built-in `/help [command]` dynamically reads all registered commands, their descriptions, and usage.
 - **Themed Embeds:** Consistent `#00f2ff` embed styling via shared helpers in `src/lib.rs`.
 - **Colored Terminal Logs:** Command executions, bot readiness, slash command registration, and errors are logged to the terminal with color-coded tags and dividers.
-- **Music & Voice:** Play audio from URLs or search queries via Songbird + `yt-dlp` (`/play`, `/queue`, `/skip`, `/shuffle`, `/pause`, `/resume`, `/stop`, `/disconnect`, `/volume`, `/loop`, `/nowplaying`).
+- **Music & Voice:** Play audio from URLs or search queries via Songbird + `yt-dlp` (`/play`, `/queue`, `/skip`, `/shuffle`, `/lyrics`, `/pause`, `/resume`, `/stop`, `/disconnect`, `/volume`, `/loop`, `/nowplaying`).
 - **CLI & Env Configuration:** Configure every setting via CLI flags (`--token`, `--application-id`, `--owner-id`, `--bug-report-channel`, `--help`, `--version`) or environment variables.
 
 Pass the token directly using the `--token` flag:
@@ -106,6 +106,7 @@ DISCORD_TOKEN="your-bot-token" cargo run
 | --- | --- | --- |
 | `Disconnect` | `/disconnect` | Disconnects the bot from the voice channel |
 | `Loop` | `/loop` | Toggles looping for the currently playing track |
+| `Lyrics` | `/lyrics [query]` | Fetches lyrics for a song or the currently playing track |
 | `Now Playing` | `/nowplaying` | Shows the currently playing track and its playback status |
 | `Pause` | `/pause` | Pauses the currently playing track |
 | `Play` | `/play <query>` | Plays or queues a song, YouTube URL, or Spotify track/playlist |

@@ -107,4 +107,5 @@ RegisterCommands!(
     disconnect,
     nowplaying,
     shuffle,
+    lyrics,
 );
