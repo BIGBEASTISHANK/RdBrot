@@ -24,4 +24,5 @@ RegisterCommands!(
     bugreport,
     emojilist,
     urban,
+    botinfo,
 );
