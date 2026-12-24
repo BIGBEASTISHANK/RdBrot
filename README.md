@@ -197,7 +197,7 @@ RegisterCommands!(
 
 ## Running on Minecraft Hosting
 
-Want to run **RdBrot** directly inside a Minecraft 26.3 server (including container-based hosts like Pterodactyl / OrynCloud)? See the [MCServer Executable Plugin Setup/README](./MCServer%20Executable%20Plugin%20Setup/README.md) for the `RdBrotRunner` plugin.
+Want to run **RdBrot** directly inside a Minecraft 26.3 server (including container-based hosts like Pterodactyl / OrynCloud)? See the [MCServer Executable Plugin Setup/README](./MCServer%20Executable%20Plugin%20Setup/) for the `RdBrotRunner` plugin.
 
 ---
 
