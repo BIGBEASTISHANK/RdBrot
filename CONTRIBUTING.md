@@ -1,6 +1,6 @@
-# Contributing to BixSync
+# Contributing to RdBrot
 
-First of all, thank you for considering contributing to BixSync! Every contribution, whether it's a bug fix, feature enhancement, documentation improvement, or suggestion, is appreciated.
+First of all, thank you for considering contributing to RdBrot! Every contribution, whether it's a bug fix, feature enhancement, documentation improvement, or suggestion, is appreciated.
 
 We welcome contributions from everyone and aim to maintain a friendly, respectful, and collaborative community.
 
@@ -10,22 +10,22 @@ Before contributing, make sure you have:
 
 - A GitHub account.
 - Git installed on your system.
-- The necessary development environment for BixSync.
+- The necessary development environment for RdBrot.
 - A basic understanding of the project.
 
 ## How to Contribute
 
 ### 1. Fork the Repository
 
-Fork the BixSync repository to your GitHub account.
+Fork the RdBrot repository to your GitHub account.
 
 ### 2. Clone Your Fork
 
 Clone your fork to your local machine:
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/BixSync.git
-cd BixSync
+git clone https://github.com/YOUR-USERNAME/RdBrot.git
+cd RdBrot
 ```
 
 ### 3. Create a Branch
@@ -71,7 +71,7 @@ git push origin feature/your-feature-name
 
 ### 7. Open a Pull Request
 
-- Open the BixSync repository on GitHub.
+- Open the RdBrot repository on GitHub.
 - Create a pull request from your branch.
 - Provide a clear and descriptive title.
 - Explain what you changed and why.
@@ -80,7 +80,7 @@ git push origin feature/your-feature-name
 
 ## Coding Standards
 
-Please follow these naming conventions to maintain consistency and readability across BixSync.
+Please follow these naming conventions to maintain consistency and readability across RdBrot.
 
 ### Variables
 
@@ -153,12 +153,12 @@ You can help by:
 
 ## Code of Conduct
 
-By participating in BixSync, you agree to follow our [Code of Conduct](CODE_OF_CONDUCT.md).
+By participating in RdBrot, you agree to follow our [Code of Conduct](CODE_OF_CONDUCT.md).
 
 Please be respectful, constructive, and considerate when interacting with other contributors.
 
 ## Thank You!
 
-Thank you for taking the time to contribute to BixSync. Every contribution helps improve the project and makes it better for everyone.
+Thank you for taking the time to contribute to RdBrot. Every contribution helps improve the project and makes it better for everyone.
 
 **Happy Contributing!** ❤️
