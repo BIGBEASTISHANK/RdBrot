@@ -2,6 +2,12 @@
 
 A general-purpose Discord bot built in Rust using [Serenity](https://github.com/serenity-rs/serenity), [Tokio](https://tokio.rs/), and [colorized](https://crates.io/crates/colorized), featuring slash (`/`) commands, `#00f2ff` themed embeds, and modular command registration.
 
+[![GitHub Release](https://img.shields.io/github/v/release/BIGBEASTISHANK/BixSync?style=flat-square)](https://github.com/BIGBEASTISHANK/BixSync/releases)
+[![Platform](https://img.shields.io/badge/Platform-Linux-yellow?style=flat-square)](https://github.com/BIGBEASTISHANK/BixSync/releases)
+[![Downloads](https://img.shields.io/github/downloads/BIGBEASTISHANK/BixSync/total?style=flat-square&color=green)](https://github.com/BIGBEASTISHANK/BixSync/releases)
+[![Built with Rust](https://img.shields.io/badge/Built%20with-Rust-orange?style=flat-square&logo=rust)](https://www.rust-lang.org/)
+[![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue?style=flat-square)](./COPYING)
+
 ## Features
 
 - **Slash (`/`) Commands:** All commands are automatically registered as global Discord slash commands on startup.
