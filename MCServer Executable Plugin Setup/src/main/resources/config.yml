@@ -1,0 +1,38 @@
+# RdBrotRunner configuration
+
+# Whether to automatically start rdbrot when the plugin enables.
+auto-start: true
+
+binary:
+  # Extract and use the bundled rdbrot-linux-x86_64 binary from the plugin JAR.
+  use-bundled: true
+  # Overwrite the extracted binary on every plugin startup/reload.
+  overwrite-on-startup: false
+  # Used only when use-bundled is false (absolute path or relative to server root).
+  custom-path: "rdbrot-linux-x86_64"
+  # Working directory for the process. Leave empty to use the plugin's data folder.
+  working-directory: ""
+
+rdbrot:
+  # Passed as --token <value> (change this to your actual Discord bot token)
+  token: "YOUR_DISCORD_BOT_TOKEN"
+  # Passed as --application-id <value>
+  application-id: ""
+  # Passed as --owner-id <value>
+  owner-id: "599883476522631178"
+  # Passed as --bug-report-channel <value>
+  bug-report-channel-id: "1177890074512338984"
+  # Additional CLI arguments passed to rdbrot
+  extra-args: []
+  # Additional environment variables
+  env: {}
+
+process:
+  # Automatically restart rdbrot if it exits unexpectedly while running
+  auto-restart: false
+  restart-delay-seconds: 5
+  max-restarts: 3
+  # Forward rdbrot stdout/stderr to the Minecraft server console
+  forward-output-to-console: true
+  # Number of recent output lines kept in memory for /rdbrot logs
+  max-log-lines: 200

@@ -1,0 +1,18 @@
+name: RdBrotRunner
+version: '${version}'
+main: com.rdbrot.runner.RdBrotPlugin
+api-version: '26.3'
+description: Minecraft 26.3 plugin to manage and run the rdbrot-linux-x86_64 executable.
+author: RdBrot
+
+commands:
+  rdbrot:
+    description: Manage the rdbrot executable process.
+    usage: /rdbrot <start|stop|restart|status|logs|version|reload>
+    permission: rdbrot.admin
+    permission-message: You do not have permission to use this command.
+
+permissions:
+  rdbrot.admin:
+    description: Allows managing the rdbrot process.
+    default: op

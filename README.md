@@ -193,6 +193,14 @@ RegisterCommands!(
 
 3. Build and run with `cargo run -- --token "your-bot-token"`.
 
+---
+
+## Running on Minecraft Hosting
+
+Want to run **RdBrot** directly inside a Minecraft 26.3 server (including container-based hosts like Pterodactyl / OrynCloud)? See the [MCServer Executable Plugin Setup/README](./MCServer%20Executable%20Plugin%20Setup/README.md) for the `RdBrotRunner` plugin.
+
+---
+
 ## Versioning
 
 RdBrot uses the `[MAJOR].[MINOR].[COMMAND]+[Command updated]` versioning convention (SemVer-compatible for `Cargo.toml`):
