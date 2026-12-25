@@ -312,6 +312,14 @@ public final class ProcessManager {
         applyLibraryPath(env);
         applyBinPath(env);
 
+        Path tmpDir = plugin.getDataFolder().toPath().toAbsolutePath().normalize().resolve("tmp");
+        try {
+            Files.createDirectories(tmpDir);
+            env.put("TMPDIR", tmpDir.toString());
+        } catch (IOException e) {
+            plugin.getLogger().log(Level.WARNING, "Failed to create tmp directory: " + e.getMessage());
+        }
+
         ConfigurationSection extraEnv = config.getConfigurationSection("rdbrot.env");
         if (extraEnv != null) {
             for (String key : extraEnv.getKeys(false)) {
