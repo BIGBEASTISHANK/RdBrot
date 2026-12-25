@@ -8,6 +8,8 @@ A general-purpose Discord bot built in Rust using [Serenity](https://github.com/
 [![Built with Rust](https://img.shields.io/badge/Built%20with-Rust-orange?style=flat-square&logo=rust)](https://www.rust-lang.org/)
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue?style=flat-square)](./COPYING)
 
+---
+
 ## Features
 
 - **Slash (`/`) Commands:** All commands are automatically registered as global Discord slash commands on startup.
@@ -18,17 +20,65 @@ A general-purpose Discord bot built in Rust using [Serenity](https://github.com/
 - **Music & Voice:** Play audio from URLs or search queries via Songbird + `yt-dlp` (`/play`, `/queue`, `/skip`, `/shuffle`, `/lyrics`, `/pause`, `/resume`, `/stop`, `/disconnect`, `/volume`, `/loop`, `/nowplaying`).
 - **CLI & Env Configuration:** Configure every setting via CLI flags (`--token`, `--application-id`, `--owner-id`, `--bug-report-channel`, `--help`, `--version`) or environment variables.
 
-Pass the token directly using the `--token` flag:
+---
+
+## Getting Started
+
+### Prerequisites
+
+#### All Platforms
+- **Rust** toolchain (Edition 2024 compatible, `rustc` 1.85+)
+- **`yt-dlp`** and **`deno`** (or another JS runtime like Node.js) on `PATH` (required at runtime for `/play` music streaming)
+- A **Discord Bot Token** from the [Discord Developer Portal](https://discord.com/developers/applications) with both `bot` and `applications.commands` OAuth2 scopes
+
+#### Linux (Build Dependencies)
+- C/C++ compiler (`gcc` / `build-essential`), `pkg-config`, and `cmake`
+- Development headers for **Opus** (`libopus-dev` on Debian/Ubuntu, `opus` on Arch)
+- Development headers for **OpenSSL** (`libssl-dev` on Debian/Ubuntu, `openssl` on Arch)
+
+#### Windows (Build Dependencies)
+- **Visual Studio Build Tools** (Desktop development with C++ / MSVC)
+- **`cmake`** on `PATH`
+- **`yt-dlp.exe`** and **`deno.exe`** on `PATH` (for `/play`)
+
+### Build & Run
+
+1. Clone the repository:
 
 ```bash
-cargo run -- --token "your-bot-token"
+git clone https://github.com/BIGBEASTISHANK/RdBrot.git
+cd RdBrot
+```
+
+2. Build the release binary:
+
+```bash
+cargo build --release
+```
+
+3. Run the compiled binary:
+
+```bash
+# Linux
+./target/release/rdbrot --token "<TOKEN>"
+
+# Windows
+.\target\release\rdbrot.exe --token "<TOKEN>"
+```
+
+Or run directly with Cargo:
+
+```bash
+cargo run -- --token "<TOKEN>"
 ```
 
 Or via environment variables:
 
 ```bash
-DISCORD_TOKEN="your-bot-token" cargo run
+DISCORD_TOKEN="<TOKEN>" cargo run
 ```
+
+*(You can also pass `--application-id <ID>`, `--owner-id <ID>`, `--bug-report-channel <ID>`, or run `--help` for all options.)*
 
 ### Configuration
 
@@ -42,6 +92,14 @@ DISCORD_TOKEN="your-bot-token" cargo run
 | `--bug-report-channel <ID>` | `BUG_REPORT_CHANNEL_ID` | No | Optional Channel ID for `/bugreport` (flag overrides env var) |
 
 *\*Either `--token` or `DISCORD_TOKEN` must be provided.*
+
+---
+
+## Running on Minecraft Hosting
+
+Want to run **RdBrot** directly inside a Minecraft 26.3 server (including container-based hosts like Pterodactyl / OrynCloud)? See the [MCServer Executable Plugin Setup](./MCServer%20Executable%20Plugin%20Setup/README.md) for the `RdBrotRunner` plugin.
+
+---
 
 ## Built-in Commands
 
@@ -150,6 +208,8 @@ DISCORD_TOKEN="your-bot-token" cargo run
 | --- | --- | --- |
 | `Bot Server List` | `/botserverlist` | Lists the servers the bot is currently in (owner only) |
 
+---
+
 ## Adding a New Command
 
 1. Create `src/commands/<section>/<name>.rs` (for example, `src/commands/utility/example.rs`) with an `init() -> Command` function:
@@ -191,13 +251,7 @@ RegisterCommands!(
 
 *(If adding a new category folder, also add its `mod.rs` and register the section in `RegisterSections!` inside `src/commands/mod.rs`.)*
 
-3. Build and run with `cargo run -- --token "your-bot-token"`.
-
----
-
-## Running on Minecraft Hosting
-
-Want to run **RdBrot** directly inside a Minecraft 26.3 server (including container-based hosts like Pterodactyl / OrynCloud)? See the [MCServer Executable Plugin Setup/README](./MCServer%20Executable%20Plugin%20Setup/) for the `RdBrotRunner` plugin.
+3. Build and run with `cargo run -- --token "<TOKEN>" --bug-report-channel <ID> --owner-id <ID>`.
 
 ---
 
