@@ -169,7 +169,7 @@ Want to run **RdBrot** directly inside a Minecraft 26.3 server (including contai
 | Command | Slash | Description |
 | --- | --- | --- |
 | `Disconnect` | `/disconnect` | Disconnects the bot from the voice channel |
-| `Loop` | `/loop` | Toggles looping for the currently playing track |
+| `Loop` | `/loop [mode]` | Sets loop mode (`track`, `queue`, or `off`) |
 | `Lyrics` | `/lyrics [query]` | Fetches lyrics for a song or the currently playing track |
 | `Now Playing` | `/nowplaying` | Shows the currently playing track and its playback status |
 | `Pause` | `/pause` | Pauses the currently playing track |

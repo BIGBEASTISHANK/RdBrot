@@ -7,7 +7,7 @@ use songbird::tracks::LoopState;
 
 use rdbrot::{Command, CommandFuture, LogError, THEME_COLOR};
 
-use super::{EMBED_DIVIDER, FormatDuration, ReplyEmbed, ReplyError, TrackMeta};
+use super::{EMBED_DIVIDER, FormatDuration, IsQueueLooping, ReplyEmbed, ReplyError, TrackMeta};
 
 pub fn init() -> Command {
     Command {
@@ -65,9 +65,12 @@ fn RunSlash<'a>(CTX: &'a Context, INTERACTION: &'a CommandInteraction) -> Comman
             .as_ref()
             .map(|I| format!("{}%", (I.volume * 100.0).round() as i32))
             .unwrap_or_else(|| String::from("100%"));
-        let LOOPING = match INFO.as_ref().map(|I| I.loops) {
-            Some(LoopState::Infinite) => "On",
-            _ => "Off",
+        let LOOPING = if INFO.as_ref().map(|I| I.loops) == Some(LoopState::Infinite) {
+            "Current Song"
+        } else if IsQueueLooping(GUILD_ID) {
+            "Entire Queue"
+        } else {
+            "Off"
         };
 
         let mut embed = CreateEmbed::new()

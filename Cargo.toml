@@ -1,6 +1,6 @@
 [package]
 name = "rdbrot"
-version = "1.6.75+22"
+version = "1.6.75+23"
 edition = "2024"
 
 [dependencies]

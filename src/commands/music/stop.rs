@@ -4,7 +4,7 @@ use serenity::prelude::Context;
 
 use rdbrot::{Command, CommandFuture, LogError};
 
-use super::{MusicEmbed, ReplyEmbed, ReplyError};
+use super::{MusicEmbed, ReplyEmbed, ReplyError, SetQueueLoop};
 
 pub fn init() -> Command {
     Command {
@@ -40,6 +40,7 @@ fn RunSlash<'a>(CTX: &'a Context, INTERACTION: &'a CommandInteraction) -> Comman
             return;
         };
 
+        SetQueueLoop(GUILD_ID, false);
         {
             let HANDLER = HANDLER_LOCK.lock().await;
             HANDLER.queue().stop();

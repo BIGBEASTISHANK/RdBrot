@@ -1,9 +1,7 @@
-use std::process::{Command as StdCommand, Stdio};
 use std::sync::Arc;
 use std::time::Duration;
 
 use serde_json::Value;
-use serenity::async_trait;
 use serenity::builder::{
     CreateCommand, CreateCommandOption, CreateEmbed, CreateEmbedAuthor, CreateEmbedFooter,
 };
@@ -11,75 +9,14 @@ use serenity::model::application::{CommandInteraction, CommandOptionType};
 use serenity::model::permissions::Permissions;
 use serenity::model::Timestamp;
 use serenity::prelude::Context;
-use songbird::events::{Event, EventContext, EventHandler as VoiceEventHandler, TrackEvent};
-use songbird::input::{
-    AudioStream, AudioStreamError, ChildContainer, Compose, Input, LiveInput, YoutubeDl,
-};
-use songbird::tracks::Track;
-use symphonia::core::io::MediaSource;
+use songbird::input::{Compose, YoutubeDl};
 
 use rdbrot::{Command, CommandFuture, LogError, THEME_COLOR};
 
 use super::{
-    EMBED_DIVIDER, FormatDuration, HttpClient, ReplyEmbed, ReplyError, TrackMeta, UserVoiceChannel,
+    EMBED_DIVIDER, EnqueueLazyTrack, FormatDuration, HttpClient, ReplyEmbed, ReplyError, TrackMeta,
+    UserVoiceChannel,
 };
-
-struct TrackErrorNotifier;
-
-#[async_trait]
-impl VoiceEventHandler for TrackErrorNotifier {
-    async fn act(&self, CTX: &EventContext<'_>) -> Option<Event> {
-        if let EventContext::Track(TRACK_LIST) = CTX {
-            for (STATE, HANDLE) in *TRACK_LIST {
-                LogError(
-                    "TRACK",
-                    &format!("Track {:?} encountered error: {:?}", HANDLE.uuid(), STATE.playing),
-                );
-            }
-        }
-        None
-    }
-}
-
-struct YtDlpPipeSource {
-    target: String,
-}
-
-#[async_trait]
-impl Compose for YtDlpPipeSource {
-    fn create(&mut self) -> Result<AudioStream<Box<dyn MediaSource>>, AudioStreamError> {
-        let CHILD = StdCommand::new("yt-dlp")
-            .args([
-                "-f",
-                "bestaudio",
-                "--no-playlist",
-                "--quiet",
-                "--no-warnings",
-                "-o",
-                "-",
-                &self.target,
-            ])
-            .stdout(Stdio::piped())
-            .stderr(Stdio::null())
-            .spawn()
-            .map_err(|E| AudioStreamError::Fail(Box::new(E)))?;
-
-        match Input::from(ChildContainer::from(CHILD)) {
-            Input::Live(LiveInput::Raw(STREAM), _) => Ok(STREAM),
-            _ => Err(AudioStreamError::Unsupported),
-        }
-    }
-
-    async fn create_async(
-        &mut self,
-    ) -> Result<AudioStream<Box<dyn MediaSource>>, AudioStreamError> {
-        Err(AudioStreamError::Unsupported)
-    }
-
-    fn should_create_async(&self) -> bool {
-        false
-    }
-}
 
 struct SpotifyCollection {
     name: String,
@@ -263,20 +200,20 @@ fn RunSlash<'a>(CTX: &'a Context, INTERACTION: &'a CommandInteraction) -> Comman
             {
                 let mut handler = HANDLER_LOCK.lock().await;
                 for (TITLE, DUR) in COLLECTION.tracks {
-                    let SOURCE = YtDlpPipeSource {
-                        target: format!("ytsearch1:{TITLE}"),
-                    };
-                    let TRACK = Track::new_with_data(
-                        Input::Lazy(Box::new(SOURCE)),
-                        Arc::new(TrackMeta {
+                    let TARGET = format!("ytsearch1:{TITLE}");
+                    let _ = EnqueueLazyTrack(
+                        &mut handler,
+                        GUILD_ID,
+                        Arc::clone(&MANAGER),
+                        TrackMeta {
                             title: TITLE,
                             url: Some(QUERY.to_owned()),
                             duration: DUR,
                             requester: INTERACTION.user.name.clone(),
-                        }),
-                    );
-                    let HANDLE = handler.enqueue(TRACK).await;
-                    let _ = HANDLE.add_event(Event::Track(TrackEvent::Error), TrackErrorNotifier);
+                            stream_target: TARGET,
+                        },
+                    )
+                    .await;
                 }
             }
 
@@ -373,25 +310,21 @@ fn RunSlash<'a>(CTX: &'a Context, INTERACTION: &'a CommandInteraction) -> Comman
                 }
             });
 
-        let SOURCE = YtDlpPipeSource {
-            target: STREAM_TARGET,
-        };
-
-        let TRACK = Track::new_with_data(
-            Input::Lazy(Box::new(SOURCE)),
-            Arc::new(TrackMeta {
-                title: TITLE.clone(),
-                url: SOURCE_URL.clone(),
-                duration: DURATION,
-                requester: INTERACTION.user.name.clone(),
-            }),
-        );
-
         let QUEUE_POS = {
             let mut handler = HANDLER_LOCK.lock().await;
-            let HANDLE = handler.enqueue(TRACK).await;
-            let _ = HANDLE.add_event(Event::Track(TrackEvent::Error), TrackErrorNotifier);
-            handler.queue().len()
+            EnqueueLazyTrack(
+                &mut handler,
+                GUILD_ID,
+                Arc::clone(&MANAGER),
+                TrackMeta {
+                    title: TITLE.clone(),
+                    url: SOURCE_URL.clone(),
+                    duration: DURATION,
+                    requester: INTERACTION.user.name.clone(),
+                    stream_target: STREAM_TARGET,
+                },
+            )
+            .await
         };
 
         let STATUS = if QUEUE_POS <= 1 {
