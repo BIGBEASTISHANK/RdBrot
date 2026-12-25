@@ -5,3 +5,5 @@ build/
 .vscode/
 .DS_Store
 src/main/resources/bin/rdbrot-linux-x86_64
+src/main/resources/bin/deno
+src/main/resources/bin/yt-dlp

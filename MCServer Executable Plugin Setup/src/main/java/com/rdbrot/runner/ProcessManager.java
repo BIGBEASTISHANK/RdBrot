@@ -7,11 +7,17 @@ import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.nio.file.attribute.PosixFilePermission;
+import java.util.zip.ZipEntry;
+import java.util.zip.ZipInputStream;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.ArrayDeque;
@@ -47,6 +53,10 @@ public final class ProcessManager {
             "libbrotlicommon.so.1",
             "libzstd.so.1"
     );
+    private static final String YT_DLP_URL =
+            "https://github.com/yt-dlp/yt-dlp/releases/latest/download/yt-dlp_linux";
+    private static final String DENO_ZIP_URL =
+            "https://github.com/denoland/deno/releases/latest/download/deno-x86_64-unknown-linux-gnu.zip";
 
     private final RdBrotPlugin plugin;
     private final AtomicReference<Process> processRef = new AtomicReference<>();
@@ -106,7 +116,95 @@ public final class ProcessManager {
 
         ensureExecutable(target);
         extractBundledLibs(binDir.resolve("lib"), overwrite);
+        ensureExternalTools(binDir, overwrite);
         return target;
+    }
+
+    private void ensureExternalTools(Path binDir, boolean overwrite) {
+        HttpClient client = HttpClient.newBuilder()
+                .followRedirects(HttpClient.Redirect.ALWAYS)
+                .connectTimeout(Duration.ofSeconds(15))
+                .build();
+
+        Path ytDlpTarget = binDir.resolve("yt-dlp");
+        if (overwrite || !Files.exists(ytDlpTarget)) {
+            try {
+                plugin.getLogger().info("Downloading yt-dlp for /play music support...");
+                downloadFile(client, YT_DLP_URL, ytDlpTarget);
+                ensureExecutable(ytDlpTarget);
+                plugin.getLogger().info("Downloaded yt-dlp to " + ytDlpTarget);
+            } catch (Exception e) {
+                plugin.getLogger().log(Level.WARNING, "Failed to download yt-dlp (/play may not work): " + e.getMessage());
+            }
+        } else {
+            try {
+                ensureExecutable(ytDlpTarget);
+            } catch (IOException ignored) {
+            }
+        }
+
+        Path denoTarget = binDir.resolve("deno");
+        if (overwrite || !Files.exists(denoTarget)) {
+            try {
+                plugin.getLogger().info("Downloading deno JS runtime for yt-dlp...");
+                downloadZipEntry(client, DENO_ZIP_URL, "deno", denoTarget);
+                ensureExecutable(denoTarget);
+                plugin.getLogger().info("Downloaded deno to " + denoTarget);
+            } catch (Exception e) {
+                plugin.getLogger().log(Level.WARNING, "Failed to download deno (/play may not work): " + e.getMessage());
+            }
+        } else {
+            try {
+                ensureExecutable(denoTarget);
+            } catch (IOException ignored) {
+            }
+        }
+    }
+
+    private static void downloadFile(HttpClient client, String url, Path target)
+            throws IOException, InterruptedException {
+        HttpRequest req = HttpRequest.newBuilder(URI.create(url))
+                .timeout(Duration.ofMinutes(2))
+                .GET()
+                .build();
+        HttpResponse<InputStream> resp = client.send(req, HttpResponse.BodyHandlers.ofInputStream());
+        if (resp.statusCode() < 200 || resp.statusCode() >= 300) {
+            throw new IOException("HTTP " + resp.statusCode() + " from " + url);
+        }
+        Path tmp = target.resolveSibling(target.getFileName() + ".tmp");
+        try (InputStream in = resp.body()) {
+            Files.copy(in, tmp, StandardCopyOption.REPLACE_EXISTING);
+        }
+        Files.move(tmp, target, StandardCopyOption.REPLACE_EXISTING);
+    }
+
+    private static void downloadZipEntry(HttpClient client, String zipUrl, String entryName, Path target)
+            throws IOException, InterruptedException {
+        HttpRequest req = HttpRequest.newBuilder(URI.create(zipUrl))
+                .timeout(Duration.ofMinutes(2))
+                .GET()
+                .build();
+        HttpResponse<InputStream> resp = client.send(req, HttpResponse.BodyHandlers.ofInputStream());
+        if (resp.statusCode() < 200 || resp.statusCode() >= 300) {
+            throw new IOException("HTTP " + resp.statusCode() + " from " + zipUrl);
+        }
+        Path tmp = target.resolveSibling(target.getFileName() + ".tmp");
+        boolean found = false;
+        try (ZipInputStream zis = new ZipInputStream(resp.body())) {
+            ZipEntry entry;
+            while ((entry = zis.getNextEntry()) != null) {
+                if (!entry.isDirectory() && entry.getName().equals(entryName)) {
+                    Files.copy(zis, tmp, StandardCopyOption.REPLACE_EXISTING);
+                    found = true;
+                    break;
+                }
+            }
+        }
+        if (!found) {
+            Files.deleteIfExists(tmp);
+            throw new IOException("Entry '" + entryName + "' not found in zip: " + zipUrl);
+        }
+        Files.move(tmp, target, StandardCopyOption.REPLACE_EXISTING);
     }
 
     private void extractBundledLibs(Path libDir, boolean overwrite) throws IOException {
@@ -132,6 +230,15 @@ public final class ProcessManager {
             String existing = env.get("LD_LIBRARY_PATH");
             String libPath = libDir.toString();
             env.put("LD_LIBRARY_PATH", (existing == null || existing.isBlank()) ? libPath : libPath + ":" + existing);
+        }
+    }
+
+    private void applyBinPath(Map<String, String> env) {
+        Path binDir = plugin.getDataFolder().toPath().toAbsolutePath().normalize().resolve("bin");
+        if (Files.isDirectory(binDir)) {
+            String existing = env.get("PATH");
+            String binPath = binDir.toString();
+            env.put("PATH", (existing == null || existing.isBlank()) ? binPath : binPath + ":" + existing);
         }
     }
 
@@ -203,6 +310,7 @@ public final class ProcessManager {
 
         Map<String, String> env = pb.environment();
         applyLibraryPath(env);
+        applyBinPath(env);
 
         ConfigurationSection extraEnv = config.getConfigurationSection("rdbrot.env");
         if (extraEnv != null) {

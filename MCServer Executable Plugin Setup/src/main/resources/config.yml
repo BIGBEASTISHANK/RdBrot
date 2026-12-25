@@ -19,9 +19,9 @@ rdbrot:
   # Passed as --application-id <value>
   application-id: ""
   # Passed as --owner-id <value>
-  owner-id: "599883476522631178"
+  owner-id: ""
   # Passed as --bug-report-channel <value>
-  bug-report-channel-id: "1177890074512338984"
+  bug-report-channel-id: ""
   # Additional CLI arguments passed to rdbrot
   extra-args: []
   # Additional environment variables
