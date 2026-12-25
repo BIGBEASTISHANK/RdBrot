@@ -3,7 +3,7 @@ plugins {
 }
 
 group = "com.rdbrot"
-version = "1.6.75+23"
+version = "1.6.76+23"
 
 java {
     sourceCompatibility = JavaVersion.VERSION_25

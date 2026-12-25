@@ -250,4 +250,5 @@ RegisterCommands!(
     nowplaying,
     shuffle,
     lyrics,
+    remove,
 );
