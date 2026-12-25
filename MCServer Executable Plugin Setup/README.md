@@ -10,18 +10,29 @@ Run **RdBrot** directly inside a **Minecraft 26.3 (Paper/Spigot)** server using 
 
 ---
 
-### How to Use
+## How to Use
 
-1. **Set Binary:** Download binary and put it in `src/main/resources/bin/` with name `rdbrot-linux-x86_64`
+### 1. Setup
+
+1. **Clone the repository and navigate to the project directory:**
+
+   ```bash
+   git clone https://github.com/BIGBEASTISHANK/RdBrot
+   cd "MCServer Executable Plugin Setup"
+   ```
+
+2. **Set Binary:** Download or build the `rdbrot-linux-x86_64` binary and place it in `src/main/resources/bin/`.
 
 > [!NOTE]
 > **About `src/main/resources/bin/rdbrot-linux-x86_64`:**
-> - **All-in-one JAR (`binary.use-bundled: true`, default):** Gradle packages everything in `src/main/resources/` into the `.jar`, so `rdbrot-linux-x86_64` must be placed at `src/main/resources/bin/` before building.
-> - **External binary (`binary.use-bundled: false`):** If you prefer not to bundle the binary in the JAR, set `binary.use-bundled: false` and `binary.custom-path` in `config.yml`, then upload `rdbrot-linux-x86_64` to your server manually.
+>
+> - **All-in-one JAR (`binary.use-bundled: true`, default):** Gradle packages everything in `src/main/resources/` into the `.jar`, so `rdbrot-linux-x86_64` must be placed in `src/main/resources/bin/` before building.
+> - **External binary (`binary.use-bundled: false`):** Set `binary.use-bundled: false` and `binary.custom-path` in `config.yml`, then upload `rdbrot-linux-x86_64` to your server manually.
 
-2. **Set Version:** Change version in `build.gradle.kts` to match the version with that of `rdbrot`
+3. **Set Version:** Change the version in `build.gradle.kts` to match the version of `rdbrot`.
 
-3. **Configure:** Edit `/src/main/resources/config.yml` (or `plugins/RdBrotRunner/config.yml` on your server after first boot):
+4. **Configure:** Edit `src/main/resources/config.yml` (or `plugins/RdBrotRunner/config.yml` on your server after the first boot):
+
    ```yaml
    auto-start: true
 
@@ -31,17 +42,26 @@ Run **RdBrot** directly inside a **Minecraft 26.3 (Paper/Spigot)** server using 
      owner-id: "YOUR_OWNER_ID"
      bug-report-channel-id: "YOUR_CHANNEL_ID"
    ```
-4. **Build** (requires Java 25+ and Gradle):
+
+### 2. Build
+
+1. **Requirements:** Ensure you have Java 27 or later and Gradle installed.
+
+2. **Build the project:**
+
    ```bash
-   git clone https://github.com/BIGBEASTISHANK/RdBrot
-   cd "MCServer Executable Plugin Setup"
    gradle --no-daemon build
    ```
-   *(If your default `java` on `PATH` is older than Java 25, prefix with `JAVA_HOME=/path/to/jdk-25+`.)*
 
-5. **Install:** Copy `build/libs/RdBrotRunner-v{version}.jar` into your Minecraft server's `plugins/` folder and restart the server. You do **not** need to upload `rdbrot-linux-x86_64` separately.
+   *If your default `java` on `PATH` is older than Java 27, prefix the command with `JAVA_HOME=/path/to/jdk-27+`.*
 
-### Plugin Commands (`rdbrot.admin` - default `op`)
+### 3. Install
+
+1. Copy `build/libs/RdBrotRunner-v{version}.jar` into your Minecraft server's `plugins/` folder.
+
+2. Restart your Minecraft server to load the plugin.
+
+## Plugin Commands (`rdbrot.admin` - default `op`)
 
 | Command | Description |
 | --- | --- |
